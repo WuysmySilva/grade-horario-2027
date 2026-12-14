@@ -1,5 +1,5 @@
 // Salva ou remove o horário de um professor
-const { db, exigeLogin, K_PROF } = require("../_lib");
+const { db, exigeLogin, K_PROF, K_USR } = require("../_lib");
 module.exports = async (req, res) => {
   const u = exigeLogin(req, res); if (!u) return;
   const id = String(req.query.id || "").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 100);
@@ -9,6 +9,9 @@ module.exports = async (req, res) => {
   if (req.method === "DELETE") {
     if (!u.coord) return res.status(403).json({ erro: "Só a coordenação remove horários." });
     await r.hdel(K_PROF, id);
+    // remove também o cadastro (login) ligado a este horário, para a pessoa poder se cadastrar de novo
+    const usuarios = (await r.hgetall(K_USR)) || {};
+    for (const [email, v] of Object.entries(usuarios)) { try { if (JSON.parse(v).id === id) await r.hdel(K_USR, email); } catch {} }
     return res.status(204).end();
   }
   if (req.method !== "PUT") return res.status(405).end();
