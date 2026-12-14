@@ -1,6 +1,6 @@
 # Grade de Horário 2027 – Colégio Batista Brasil (Vila Mariana)
 
-Plataforma onde cada professor **cria o próprio acesso** com o e-mail **@redebatista.edu.br**, nome, **RA** e uma **senha**, e depois monta **só o seu horário**. A coordenação e a direção veem e ajustam **todas as grades**. Não depende do TI nem do login Microsoft.
+Plataforma onde cada professor **cria o próprio acesso** com um **e-mail (pessoal ou da escola)**, nome, **RA** e uma **senha**, e depois monta **só o seu horário**. A coordenação e a direção veem e ajustam **todas as grades**. Não depende do TI nem do login Microsoft.
 
 > ⚠️ Mantenha este repositório **privado**: a lista de professores (nome, matrícula e função) está dentro do código.
 
@@ -26,13 +26,12 @@ Plataforma onde cada professor **cria o próprio acesso** com o e-mail **@redeba
 |---|---|
 | `SESSION_SECRET` | uma frase longa e aleatória (mín. 32 caracteres), só para assinar o login |
 | `COORD_EMAILS` | e-mails da Andrea, Anne, Breno e Ana Flávia, separados por vírgula |
-| `DOMINIO` | `redebatista.edu.br` |
 
 4. **Deployments → ⋯ → Redeploy**.
 
 ## Como funciona o acesso
 
-- **Primeiro acesso (professor):** e-mail @redebatista.edu.br + nome + RA + senha. Só cria se o RA bater com o nome, e cada RA e cada e-mail só têm um cadastro.
+- **Primeiro acesso (professor):** qualquer e-mail + nome + RA + senha. Só cria se o RA bater com o nome, e cada RA e cada e-mail só têm um cadastro.
 - **Primeiro acesso (coordenação/direção):** escolher "Sou da coordenação ou direção". Só funciona para e-mails listados em `COORD_EMAILS`.
 - **Entrar:** e-mail + senha. Depois de 10 tentativas erradas, o e-mail fica bloqueado por 15 minutos.
 - **Esqueceu a senha:** a coordenação clica em **Zerar senha** no Resumo e passa a senha provisória; o professor troca em **Trocar senha**, no topo.

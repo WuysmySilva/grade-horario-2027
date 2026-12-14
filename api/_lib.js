@@ -38,7 +38,6 @@ function leSessao(req) {
 function exigeLogin(req, res) {
   const u = leSessao(req);
   if (!u) { res.status(401).json({ erro: "Faça login." }); return null; }
-  if (!u.email.endsWith("@" + DOMINIO)) { res.status(403).json({ erro: "Acesso só para @" + DOMINIO, email: u.email }); return null; }
   return { ...u, coord: COORD.includes(u.email) };
 }
 function baseUrl(req) {

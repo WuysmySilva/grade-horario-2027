@@ -134,7 +134,7 @@ body.prof nav a[data-v=grade],body.prof nav a[data-v=resumo]{display:none}
 </style>
 <main class="wrap">
  <div id="banner"></div>
- <div id="gate" class="card gate"><h2>Verificando seu acesso…</h2><p class="note">Esta plataforma é exclusiva para contas @redebatista.edu.br.</p></div>
+ <div id="gate" class="card gate"><h2>Verificando seu acesso…</h2><p class="note">Plataforma da grade de horário 2027 do Colégio Batista Brasil – Vila Mariana.</p></div>
 
  <section id="v-preencher" hidden>
   <div id="ident" class="card ident" hidden>
@@ -263,7 +263,7 @@ footer p{margin:0;font-size:13px;opacity:.75}
 <footer><div class="wrap">
  <h3>Coordenação e direção · Unidade Vila Mariana</h3>
  <div class="team" id="team"></div>
- <p>Acesso exclusivo para contas @redebatista.edu.br.</p>
+ <p>Acesso para professores, coordenação e direção da unidade.</p>
 </div></footer>
 
 <script>
@@ -328,16 +328,16 @@ function alertBox(t){const b=document.getElementById("banner");b.innerHTML="";co
 function renderAuth(){
   const g=document.getElementById("gate");
   const nomes=(window.__PROFS||[]).map(p=>`<option value="${p.c}">${p.n.replace(/[&<>"']/g,"")}</option>`).join("");
-  g.innerHTML=`<h2>Grade de horário 2027</h2><p class="note">Acesso exclusivo para e-mails @redebatista.edu.br</p>
+  g.innerHTML=`<h2>Grade de horário 2027</h2><p class="note">Professores, coordenação e direção · Unidade Vila Mariana</p>
   <div class="auth"><div class="tabs2"><button type="button" data-t="entrar" aria-pressed="true">Entrar</button><button type="button" data-t="criar" aria-pressed="false">Primeiro acesso</button></div>
   <form id="fEntrar" class="iform" novalidate>
-    <label>E-mail institucional<input name="email" type="email" autocomplete="username" placeholder="seu.nome@redebatista.edu.br" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="username" placeholder="seu e-mail (pessoal ou da escola)" required></label>
     <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
     <button class="btn" type="submit">Entrar</button><p class="ierr" role="alert"></p>
     <p class="note">Esqueceu a senha? Peça para a coordenação gerar uma senha provisória.</p>
   </form>
   <form id="fCriar" class="iform" novalidate hidden>
-    <label>E-mail institucional<input name="email" type="email" autocomplete="username" placeholder="seu.nome@redebatista.edu.br" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="username" placeholder="seu e-mail (pessoal ou da escola)" required></label>
     <label>Seu nome<select name="chapa"><option value="">Selecione…</option>${nomes}<option value="__coord">Sou da coordenação ou direção</option></select></label>
     <label class="raL">RA / matrícula<input name="ra" inputmode="numeric" autocomplete="off" placeholder="Ex.: 042727"></label>
     <label>Crie uma senha (mín. 6 caracteres)<input name="senha" type="password" autocomplete="new-password" required></label>
@@ -352,7 +352,7 @@ function renderAuth(){
     if(r&&r.ok){location.reload()}else err.textContent=j.erro||"Não foi possível conectar. Tente de novo.";};
   g.querySelector("#fEntrar").addEventListener("submit",e=>{e.preventDefault();const f=e.target;envia("/api/entrar",{email:f.email.value,senha:f.senha.value},f)});
   fc.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
-    if(!/@redebatista\.edu\.br$/i.test(f.email.value.trim())){f.querySelector(".ierr").textContent="Use seu e-mail @redebatista.edu.br.";return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){f.querySelector(".ierr").textContent="Digite um e-mail válido.";return}
     if(!f.chapa.value){f.querySelector(".ierr").textContent="Selecione seu nome.";return}
     if(f.senha.value!==f.senha2.value){f.querySelector(".ierr").textContent="As senhas não são iguais.";return}
     const coord=f.chapa.value==="__coord";
@@ -795,7 +795,7 @@ draft=null;fillForm();renderAll();
     try{if(myId){const ps=await user.profiles([myId]);guest=!!(ps[myId]&&ps[myId].guest)}}catch{}
   }
   const mail=(me&&me.email)||"";identMail=mail;
-  const okDomain=/@redebatista\.edu\.br$/i.test(mail);
+  const okDomain=!!mail;
   const allowed=admin||okDomain||(!mail&&myId&&!guest);
   if(!allowed){clearTimeout(lt);$("#gate").innerHTML=`<h2>Acesso restrito</h2><p class="note">Esta plataforma é exclusiva para contas <b>@redebatista.edu.br</b>. Entre com seu e-mail institucional.</p>`;return}
   const realAdmin=admin;
@@ -826,7 +826,7 @@ draft=null;fillForm();renderAll();
   $("#loginForm").addEventListener("submit",ev=>{
     ev.preventDefault();
     const email=$("#lMail").value.trim().toLowerCase();
-    if(!/^[^@\s]+@redebatista\.edu\.br$/.test(email)){$("#lErr").textContent="Use seu e-mail institucional @redebatista.edu.br.";return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("#lErr").textContent="Digite um e-mail válido.";return}
     if(!realAdmin&&mail&&mail.toLowerCase()!==email){$("#lErr").textContent="Este e-mail não é o da sua conta. Entre com o seu próprio e-mail.";return}
     enter(email,false);
   });

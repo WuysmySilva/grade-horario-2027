@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   const email = String(b.email || "").trim().toLowerCase();
   const ra = String(b.ra || "").replace(/\D/g, "");
   const senha = String(b.senha || "");
-  if (!/^[^@\s]+@/.test(email) || !email.endsWith("@" + DOMINIO)) return res.status(400).json({ erro: "Use seu e-mail institucional @" + DOMINIO + "." });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ erro: "Digite um e-mail válido." });
   if (senha.length < 6) return res.status(400).json({ erro: "A senha precisa ter pelo menos 6 caracteres." });
   const coord = COORD.includes(email);
   let chapa = "", nome = String(b.nome || "").trim().slice(0, 80), funcao = "";
