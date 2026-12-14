@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grade de horário 2027 – Especialistas</title>
-<meta name="claude:search" content="Plataforma de montagem da grade de horário escolar de 2027, da Educação Infantil ao Ensino Médio. Cada professor escolhe seu nome, marca os componentes e as turmas em cada horário da semana, e a coordenação vê a grade de cada turma montada automaticamente, com alertas de conflito e contagem de aulas previstas pela matriz curricular. Visual azul e amarelo com formas orgânicas e fonte Poppins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -108,7 +107,7 @@ table.t td.e{color:var(--mute);font-size:11px;opacity:.6}
 .who div{display:grid;line-height:1.25;min-width:0}
 .who b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who span{font-size:12px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.who .out{color:#fff;font-size:12px;font-weight:600;margin-left:6px;opacity:.85}.who{padding-left:16px}
+.who span{color:#fff!important}.who .out{color:#fff;font-size:12px;font-weight:600;margin-left:6px;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:4px 10px}
 .who em{font-style:normal;font-size:11px;font-weight:700;background:var(--yel);color:#13213f;border-radius:10px;padding:2px 8px;margin-left:4px}
 .gate .av{width:72px;height:72px;border-radius:50%}
 .gate .role{display:inline-block;background:var(--yel);color:#13213f;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700}
@@ -116,6 +115,7 @@ table.t td.e{color:var(--mute);font-size:11px;opacity:.6}
 .iform{display:grid;gap:14px;margin-top:16px}
 .iform input[readonly]{opacity:.75}
 .ierr{margin:0;color:var(--badI);font-weight:600;font-size:14px;min-height:1.2em}
+.login{width:min(100%,420px);text-align:left}
 .gate{text-align:center;padding:40px 24px;display:grid;gap:8px;justify-items:center}
 body.locked #v-preencher,body.locked #v-grade,body.locked #v-resumo,body.locked nav{display:none!important}
 body:not(.locked) #gate{display:none}
@@ -509,7 +509,7 @@ async function save(){
   if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(save,500);return}
   saving=true;
   const cs=myComps();
-  const body={nome:draft.nome||"",chapa:draft.chapa||"",funcao:draft.funcao||"",comp:cs[0]||"",comps:cs,obs:draft.obs||"",slots:{...(draft.slots||{})},atualizado:Date.now()};
+  const body={email:loginEmail&&!admin?loginEmail:(draft.email||""),nome:draft.nome||"",chapa:draft.chapa||"",funcao:draft.funcao||"",comp:cs[0]||"",comps:cs,obs:draft.obs||"",slots:{...(draft.slots||{})},atualizado:Date.now()};
   if(draft.manual)body.manual=true;
   try{await db.doc("professores/"+editing).set(body);dirty=false;setState("Salvo ✓","ok")}
   catch(e){
@@ -536,7 +536,7 @@ $("#myGrid").addEventListener("change",e=>{
   touch();
 });
 $("#quem").innerHTML=`<option value="">Selecione seu nome…</option><optgroup label="Professores da unidade">${PROFS.map(p=>`<option value="${esc(p.c)}">${esc(p.n)}</option>`).join("")}</optgroup><option value="__outro">Não estou na lista</option>`;
-function whoRA(){const d=profs[myId];const w=$("#who span");if(w&&d&&d.chapa)w.textContent=`${identMail||"conta da organização"} · RA ${d.chapa}`}
+function whoRA(){if(admin||!teacherId)return;const d=profs[teacherId];const w=$("#who span");if(w&&d&&d.chapa)w.textContent=`${d.nome} · RA ${d.chapa}`}
 function showQuem(){whoRA();
   const claimed=new Set(Object.entries(profs).filter(([id,d])=>id!==editing&&d.chapa).map(([,d])=>d.chapa));
   for(const o of $("#quem").options){const p=PROFS.find(x=>x.c===o.value);if(!p)continue;const c=claimed.has(p.c);o.disabled=c&&!admin;o.textContent=p.n+(c?" (já cadastrado)":"")}
@@ -556,8 +556,9 @@ $("#quem").addEventListener("change",e=>{
   fillForm();touch();
 });
 
-let identMail="";
-function needIdent(){return !admin&&loaded&&editing===myId&&!(profs[myId]&&(profs[myId].chapa||profs[myId].nome))}
+let identMail="",loginEmail="",teacherId=null,entered=false;
+function startId(){return teacherId||(admin?(myId||"manual-"+Math.random().toString(36).slice(2,10)):null)}
+function needIdent(){return !admin&&loaded&&!!teacherId&&editing===teacherId&&!(profs[teacherId]&&(profs[teacherId].chapa||profs[teacherId].nome))}
 function showIdent(){
   const n=needIdent();$("#ident").hidden=!n;$("#work").hidden=n;
   if(n&&!$("#iNome").options.length){
@@ -572,14 +573,14 @@ $("#identForm").addEventListener("submit",e=>{
   const p=PROFS.find(x=>x.c===c);
   if(!p){$("#iErr").textContent="Selecione seu nome na lista.";return}
   if(!ra||ra.padStart(6,"0")!==p.c.padStart(6,"0")){$("#iErr").textContent="O RA não confere com o nome selecionado. Confira ou fale com a coordenação.";return}
-  if(Object.entries(profs).some(([id,d])=>id!==myId&&d.chapa===p.c)){$("#iErr").textContent="Este nome já está vinculado a outra conta. Fale com a coordenação.";return}
+  if(Object.entries(profs).some(([id,d])=>id!==editing&&d.chapa===p.c)){$("#iErr").textContent="Este nome já está vinculado a outra conta. Fale com a coordenação.";return}
   $("#iErr").textContent="";
   draft=draft||{slots:{}};
   draft.chapa=p.c;draft.nome=p.n;draft.funcao=p.f;
   if(!myComps().length){const cs=[];if(p.k)cs.push(p.k);for(const f of FIX)if(f.c===p.c&&!cs.includes(f.m))cs.push(f.m);draft.comps=cs;draft.comp=cs[0]||""}
-  profs={...profs,[myId]:{...draft}};
+  profs={...profs,[editing]:{...draft}};
   fillForm();touch();showIdent();
-  const w=$("#who span");if(w)w.textContent=`${identMail} · RA ${p.c}`;
+  const w=$("#who span");if(w)w.textContent=`${p.n} · RA ${p.c}`;
 });
 function setEditing(id){
   if(dirty){clearTimeout(saveTimer);save()}
@@ -718,7 +719,7 @@ draft=null;fillForm();renderAll();
 (async()=>{
   const lt=setTimeout(()=>banner("Ainda conectando aos dados… se não aparecer nada, recarregue mais tarde."),10000);
   try{[db,user]=await Promise.all([claude.use("db"),claude.use("user")])}catch{}
-  if(!db){clearTimeout(lt);const mm=user&&await user.me();$("#gate").innerHTML=mm&&mm.email?`<h2>Acesso restrito</h2><p class="note">Esta plataforma é exclusiva para contas <b>@redebatista.edu.br</b>. Você entrou como ${esc(mm.email)}.</p><a class="btn" href="/.auth/logout?post_logout_redirect_uri=/">Sair e entrar com outra conta</a>`:`<h2>Entre com sua conta</h2><p class="note">Entre com seu e-mail @redebatista.edu.br e senha da Microsoft.</p><a class="btn" href="/.auth/login/aad?post_login_redirect_uri=/">Entrar com Microsoft</a>`;return}
+  if(!db){clearTimeout(lt);const mm=user&&await user.me();$("#gate").innerHTML=mm&&mm.email?`<h2>Acesso restrito</h2><p class="note">Esta plataforma é exclusiva para contas <b>@redebatista.edu.br</b>. Você entrou como ${esc(mm.email)}.</p><a class="btn" href="/.auth/logout?post_logout_redirect_uri=/">Sair e entrar com outra conta</a>`:`<h2>Entre com sua conta</h2><p class="note">Entre com seu e-mail @redebatista.edu.br e a senha da Microsoft.</p><a class="btn" href="/.auth/login/aad?post_login_redirect_uri=/">Entrar com Microsoft</a>`;return}
   let me=null,guest=false;
   if(user){
     try{me=await user.me();myId=me.id;admin=!!me.canEdit}catch{}
@@ -729,31 +730,44 @@ draft=null;fillForm();renderAll();
   const okDomain=/@redebatista\.edu\.br$/i.test(mail);
   const allowed=admin||okDomain||(!mail&&myId&&!guest);
   if(!allowed){clearTimeout(lt);$("#gate").innerHTML=`<h2>Acesso restrito</h2><p class="note">Esta plataforma é exclusiva para contas <b>@redebatista.edu.br</b>. Entre com seu e-mail institucional.</p>`;return}
-  const norm=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  const myName=(me&&me.name)||"";
-  const hit=EQUIPE.find(e=>{const parts=norm(e.n).split(" ");return parts.every(w=>norm(myName).includes(w))});
-  const role=hit?hit.r:(admin?"Coordenação":"Professor(a)");
-  const shown=myName||(hit&&hit.n)||mail||"Você";
-  $("#who").hidden=false;
-  $("#who").innerHTML=`<div><b>${esc(shown)}<em>${esc(role)}</em></b><span>${esc(mail||"conta da organização")}</span></div><a class="out" href="/.auth/logout?post_logout_redirect_uri=/">Sair</a>`;
-  if(hit&&!admin)banner(`${hit.n}, seu e-mail ainda não está na lista da coordenação. Peça para incluí-lo na configuração COORD_EMAILS.`,false);
-  const enter=()=>{document.body.classList.remove("locked");document.body.classList.toggle("prof",!admin);route();try{localStorage.setItem("grade2027_entrou","1")}catch{}};
-  let seen=false;try{seen=localStorage.getItem("grade2027_entrou")==="1"}catch{}
-  if(seen)enter();
-  else{
-    $("#gate").innerHTML=`${me&&me.avatarUrl?`<img class="av" alt="" src="${esc(me.avatarUrl)}">`:""}<h2>Olá, ${esc(shown.split(" ")[0])}!</h2>
-      <p class="note">Você entrou como <b>${esc(mail||"membro da organização")}</b></p><span class="role">${esc(role)}</span>
-      <p class="note">${admin?"Você tem acesso a todas as grades: pode ver, ajustar e montar o horário de qualquer professor.":"No primeiro acesso, escolha seu nome na lista. Depois disso, você monta somente o seu horário."}</p>
-      <button class="btn" type="button" id="enterBtn">Entrar na grade</button>`;
-    $("#enterBtn").addEventListener("click",enter);
-  }
-  if(!myId&&!admin)banner("Não foi possível identificar você. Saia e entre de novo com sua conta Microsoft.",true);
-  else if(!canWrite&&!admin)banner("Você só pode visualizar. Fale com a coordenação.",true);
+  const realAdmin=admin;
+  let saved="";try{saved=localStorage.getItem("grade2027_email")||""}catch{}
+  $("#gate").innerHTML=`<h2>Entrar</h2>
+    <p class="note">Plataforma da grade de horário 2027 · Colégio Batista Brasil – Vila Mariana</p>
+    <form id="loginForm" class="iform login" novalidate>
+      <label>E-mail institucional<input id="lMail" type="email" autocomplete="email" placeholder="seu.nome@redebatista.edu.br" value="${esc(saved||mail)}" required></label>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="ierr" id="lErr" role="alert"></p>
+      ${realAdmin?`<button class="btn ghost" type="button" id="coordBtn">Acesso da coordenação e direção</button>`:""}
+    </form>`;
+  const enter=(email,coord)=>{
+    loginEmail=email;identMail=email;
+    try{localStorage.setItem("grade2027_email",email)}catch{}
+    admin=coord;
+    teacherId=coord?null:(realAdmin?"email-"+email.replace(/[^a-z0-9]/gi,"_").slice(0,60):myId);
+    const role=coord?"Coordenação e direção":"Professor(a)";
+    $("#who").hidden=false;
+    $("#who").innerHTML=`<div><b>${esc(email)}<em>${esc(role)}</em></b><span>${coord?"todas as grades":"seu horário"}</span></div><a class="out" href="#" id="sairBtn">Sair</a>`;
+    $("#sairBtn").setAttribute("href","/.auth/logout?post_logout_redirect_uri=/");
+    document.body.classList.remove("locked");document.body.classList.toggle("prof",!coord);route();
+    entered=true;if(loaded)setEditing(startId());
+    buildEditing();showQuem();showIdent();paintMine();renderAll();
+  };
+  $("#loginForm").addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const email=$("#lMail").value.trim().toLowerCase();
+    if(!/^[^@\s]+@redebatista\.edu\.br$/.test(email)){$("#lErr").textContent="Use seu e-mail institucional @redebatista.edu.br.";return}
+    if(!realAdmin&&mail&&mail.toLowerCase()!==email){$("#lErr").textContent="Este e-mail não é o da sua conta. Entre com o seu próprio e-mail.";return}
+    enter(email,false);
+  });
+  if(realAdmin)$("#coordBtn").addEventListener("click",()=>enter(mail||"coordenação",true));
+  if(!myId&&!realAdmin)banner("Não foi possível identificar você. Entre na sua conta para preencher.",true);
+  else if(!canWrite&&!realAdmin)banner("Você só pode visualizar. Fale com a coordenação.",true);
   db.collection("professores").onSnapshot(snap=>{
     clearTimeout(lt);if(!snap.metadata.fromCache)banner("");
     const next={};snap.docs.forEach(d=>{next[d.id]=d.data()});
     profs=next;
-    if(!loaded&&!snap.metadata.fromCache){loaded=true;setEditing(myId||(admin?"manual-"+Math.random().toString(36).slice(2,10):null))}
+    if(!loaded&&!snap.metadata.fromCache){loaded=true;if(entered)setEditing(startId())}
     else if(editing&&!dirty&&!saving&&profs[editing]&&document.activeElement?.closest?.("#v-preencher")==null){
       const d=profs[editing];draft={...d,comps:compsOf(d).slice(),slots:{...(d.slots||{})}};fillForm();
     }

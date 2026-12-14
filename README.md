@@ -2,64 +2,68 @@
 
 Plataforma onde cada professor entra com o **e-mail @redebatista.edu.br e a senha Microsoft**, se identifica (nome + RA) no primeiro acesso e monta **só o seu horário**. A coordenação e a direção veem e ajustam **todas as grades**.
 
-Ela fica hospedada no **Azure Static Web Apps (plano gratuito)**, com o login Microsoft pronto, e os dados ficam numa **tabela do Azure Storage** (custo de centavos por mês).
+> ⚠️ Mantenha este repositório **privado**: a lista de professores (nome, matrícula e função) está dentro do código.
 
-## O que tem nesta pasta
+## Estrutura
 
-| Pasta / arquivo | O que é |
+| Pasta | O que é |
 |---|---|
-| `src/index.html` | A plataforma (o mesmo visual do Claude) |
-| `src/staticwebapp.config.json` | Exige login Microsoft para abrir qualquer página |
-| `api/` | A parte que guarda os horários e confere as permissões |
+| `public/index.html` | A plataforma (versão Vercel) |
+| `api/` | Funções da Vercel: login Microsoft, salvar horários, permissões |
+| `azure/` | A mesma plataforma preparada para o Azure Static Web Apps (alternativa) |
+| `versao-claude/` | A versão que roda como artefato do Claude |
 
-## Como publicar (uns 15 minutos)
+---
 
-Se a escola tiver um TI que cuida do Microsoft 365/Azure, peça para fazer junto: pode ser preciso aprovar o login no Azure.
+## Publicar na Vercel
 
-**1. Subir no GitHub**
-1. Entre em github.com com a conta **WuysmySilva** → **New repository** → nome `grade-horario-2027` → **Private** → Create.
-2. Clique em **uploading an existing file**, arraste **o conteúdo** desta pasta (as pastas `src` e `api` e este arquivo) e confirme em **Commit changes**.
+São 3 partes: **(A)** registrar o app na Microsoft da escola (TI), **(B)** criar o projeto na Vercel com o banco de dados, **(C)** configurar as variáveis.
 
-**2. Criar onde os dados ficam**
-1. Entre em portal.azure.com com a conta da escola.
-2. **Criar um recurso → Conta de armazenamento (Storage account)**. Região: Brazil South. Desempenho: Standard. Redundância: LRS. Criar.
-3. Na conta criada: **Segurança + rede → Chaves de acesso → Mostrar → copie a "Cadeia de conexão" (Connection string)**.
+### A. Registrar o login Microsoft (feito por quem administra o Microsoft 365 da rede)
 
-**3. Criar o site**
-1. **Criar um recurso → Static Web App**.
-2. Plano: **Free**. Origem: **GitHub** → autorize e escolha o repositório `grade-horario-2027`, branch `main`.
-3. Detalhes do build: Predefinição **Custom**, App location `src`, Api location `api`, Output location em branco.
-4. Criar. Em 2 a 3 minutos o GitHub publica o site sozinho.
+1. Entre em **portal.azure.com** → **Microsoft Entra ID** → **Registros de aplicativo** → **Novo registro**.
+2. Nome: `Grade de Horário 2027`.
+3. Tipos de conta: **Contas somente neste diretório organizacional**.
+4. URI de redirecionamento: tipo **Web**, endereço `https://NOME-DO-PROJETO.vercel.app/api/callback` (use o endereço que a Vercel der na parte B; dá para ajustar depois em **Autenticação**).
+5. Registrar. Na tela **Visão geral**, copie:
+   - **ID do aplicativo (cliente)** → vai em `MS_CLIENT_ID`
+   - **ID do diretório (locatário)** → vai em `MS_TENANT_ID`
+6. **Certificados e segredos** → **Novo segredo do cliente** → copie o **Valor** na hora (ele some depois) → vai em `MS_CLIENT_SECRET`.
 
-**4. Configurar (Static Web App → Configurações → Variáveis de ambiente)**
+### B. Criar o projeto na Vercel
+
+1. Entre em **vercel.com** com a conta do GitHub **WuysmySilva**.
+2. **Add New… → Project** → importe `grade-horario-2027`.
+3. Framework Preset: **Other**. Não mexa em Build/Output. Clique em **Deploy**.
+4. Anote o endereço do site (ex.: `grade-horario-2027.vercel.app`) e confira se é o mesmo usado no passo A.4.
+5. No projeto: **Storage → Create Database → Upstash for Redis** (plano gratuito) → **Connect** ao projeto. Isso cria sozinho as variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN`.
+
+### C. Variáveis de ambiente (Project → Settings → Environment Variables)
 
 | Nome | Valor |
 |---|---|
-| `STORAGE_CONNECTION` | a cadeia de conexão copiada no passo 2 |
+| `MS_CLIENT_ID` | do passo A.5 |
+| `MS_TENANT_ID` | do passo A.5 |
+| `MS_CLIENT_SECRET` | do passo A.6 |
+| `SESSION_SECRET` | uma frase longa e aleatória (mín. 32 caracteres) – só para assinar o login |
 | `COORD_EMAILS` | e-mails da Andrea, Anne, Breno e Ana Flávia, separados por vírgula |
 | `DOMINIO` | `redebatista.edu.br` |
+| `APP_URL` | `https://grade-horario-2027.vercel.app` (o endereço do site) |
 
-Salve. Quem está em `COORD_EMAILS` tem acesso a todas as grades; todos os outros e-mails da escola entram como professor.
+Depois: **Deployments → … → Redeploy** para valer as variáveis.
 
-**5. Testar e divulgar**
-- Abra o endereço do site (aparece na página do Static Web App, termina em `azurestaticapps.net`).
-- Entre com seu e-mail e senha da escola. Se aparecer um pedido de "aprovação do administrador", o TI precisa aprovar o app uma vez.
-- Mande o link para os professores.
+### Testar
+Abra o site → **Entrar com Microsoft** → e-mail e senha da escola. Mande o link para os professores.
 
-## Regras que a plataforma garante
+---
 
-- Só entra quem fizer login com e-mail **@redebatista.edu.br** (outros e-mails veem "Acesso restrito").
-- No primeiro acesso o professor escolhe o nome e confirma o **RA**; depois disso o nome fica preso à conta dele.
-- Um RA só pode estar ligado a **uma** conta.
-- O professor só consegue salvar o **próprio** horário. Só a coordenação edita os horários dos outros, remove horários e preenche as professoras regentes.
-- Aula geminada: botão "+ Geminar" abaixo da aula.
+## Regras que a plataforma garante (no servidor)
 
-## Para mudar a lista da coordenação
+- Só entra quem fizer login Microsoft com e-mail **@redebatista.edu.br** do diretório da escola.
+- Primeiro acesso: nome + **RA**; depois o nome fica preso à conta. Um RA só pode estar em **uma** conta.
+- Professor só salva o **próprio** horário. Só a coordenação (`COORD_EMAILS`) edita os outros, remove horários e preenche as regentes.
+- Aula geminada pelo botão "+ Geminar".
 
-Edite a variável `COORD_EMAILS` no Azure. Não é preciso mexer no código.
+## Alternativa: Azure Static Web Apps
 
-## Outras pastas
-
-- `versao-claude/index.html`: a mesma plataforma na versão que roda como artefato do Claude (dados guardados no Claude). Não é usada no Azure.
-
-> ⚠️ Mantenha este repositório **privado**: a lista de professores (nome, matrícula e função) está dentro de `src/index.html`.
+Use a pasta `azure/`: crie um Static Web App (plano Free) apontando para este repositório com **App location `azure/src`**, **Api location `azure/api`**, Output em branco; crie uma conta de armazenamento e configure `STORAGE_CONNECTION`, `COORD_EMAILS` e `DOMINIO`.
