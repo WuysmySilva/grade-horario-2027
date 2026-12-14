@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade de horário 2027 – Especialistas</title>
+<meta name="claude:search" content="Plataforma de montagem da grade de horário escolar de 2027, da Educação Infantil ao Ensino Médio. Cada professor escolhe seu nome, marca os componentes e as turmas em cada horário da semana, e a coordenação vê a grade de cada turma montada automaticamente, com alertas de conflito e contagem de aulas previstas pela matriz curricular. Visual azul e amarelo com formas orgânicas e fonte Poppins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#13306e;--blue:#0066b3;--sky:light-dark(#e3f2fc,#16304f);--yel:#ffcb05;--bg:light-dark(#f6fafe,#0b1830);--card:light-dark(#ffffff,#112446);--ink:light-dark(#13213f,#e8f0fb);--mute:light-dark(#5b6b85,#9fb2cf);--line:light-dark(#d7e5f3,#24406b);--ok:light-dark(#dff4e4,#143d26);--okI:light-dark(#1d6b37,#8fe0a8);--warn:light-dark(#fff1c7,#433510);--warnI:light-dark(#7a5a00,#f5d27a);--bad:light-dark(#fbd9d5,#4a1a17);--badI:light-dark(#9b1c1c,#ffb0a8);--sh:0 10px 30px -12px light-dark(rgba(19,48,110,.25),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+header{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:28px 0 80px}
+header svg.blobs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brand{position:relative;display:inline-flex;background:#fff;padding:14px 30px 14px 22px;border-radius:40px 70px 60px 30px/40px 50px 70px 40px;box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
+.brand img{display:block;width:clamp(150px,30vw,210px);height:auto}
+.hero{position:relative;margin-top:30px;display:grid;gap:10px;max-width:760px}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.hero p{margin:0;font-size:17px;opacity:.9;max-width:620px}
+nav{position:relative;margin-top:-52px;z-index:2}
+nav .tabs{display:flex;flex-wrap:wrap;gap:8px;background:var(--card);border-radius:28px;padding:8px;box-shadow:var(--sh);width:fit-content;max-width:100%}
+nav a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:22px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;min-height:44px}
+nav a[aria-current=page]{background:var(--blue);color:#fff}
+nav a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+</style>
+<header>
+<svg class="blobs" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M820 -40C960 -60 1180 10 1230 140 1270 250 1180 330 1060 350 930 372 800 300 760 200 720 100 690 -20 820 -40Z" fill="#0066b3" opacity=".55"/>
+<path d="M980 120c80-20 190 20 220 100s-30 170-120 180-170-40-190-110 10-150 90-170Z" fill="#5fb6ea" opacity=".45"/>
+<path d="M-60 280c90-60 220-40 290 20s40 140-60 160-260 0-300-60 0-80 70-120Z" fill="#0066b3" opacity=".35"/>
+<path d="M600 330c120-30 330-20 420 40" stroke="#ffcb05" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
+<circle cx="1090" cy="70" r="9" fill="#ffcb05"/><circle cx="720" cy="40" r="5" fill="#fff" opacity=".7"/>
+</svg>
+<div class="wrap">
+ <div class="top">
+ <div class="brand"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FtYWRhXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMjg2LjgyIDExMi44NiI+CiAgPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI5LjguMiwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDIuMS4xIEJ1aWxkIDMpICAtLT4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLnN0MCB7CiAgICAgICAgc3Ryb2tlOiAjZmZmOwogICAgICAgIHN0cm9rZS1taXRlcmxpbWl0OiAxMDsKICAgICAgICBzdHJva2Utd2lkdGg6IDIuODNweDsKICAgICAgfQoKICAgICAgLnN0MCwgLnN0MSwgLnN0MiB7CiAgICAgICAgZmlsbDogIzAwNjZiMzsKICAgICAgfQoKICAgICAgLnN0MCwgLnN0MiwgLnN0MyB7CiAgICAgICAgZmlsbC1ydWxlOiBldmVub2RkOwogICAgICB9CgogICAgICAuc3Q0IHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuc3QzIHsKICAgICAgICBmaWxsOiAjZmZjYjA1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0ic3QyIiBkPSJNNTMuNiw2MS44MWgwYy4xMy0uMDYuMjctLjEuNDMtLjFoMGMuNTQsMCwuOTkuNDUuOTkuOTksMCwuMDMsMCwuMDYsMCwuMDl2Ni40OGMwLC4xMiwwLC4yNy4wMy40NSwwLC4wNCwwLC4wOSwwLC4xMywwLC40Ni0uMzIuODUtLjc1Ljk2aDBjLTEuNy40Ny0zLjM4LjctNS4wNS43LTQuMiwwLTYuMzEtMS4zOC02LjMxLTQuMTQsMC0xLjQuODQtMi40OSwyLjUxLTMuMjUuNzItLjMyLDIuNDYtLjc5LDUuMjItMS40MiwxLjItLjI3LDIuMTgtLjU3LDIuOTItLjg5TTYyLjc4LDc1LjljLTUuNDEsMS42LTkuOTUsMi4zOS0xMy42LDIuMzktMy45OCwwLTcuMzItLjcyLTEwLjAzLTIuMTctMy40My0xLjg1LTUuMTUtNC41Ni01LjE1LTguMTQsMC0zLjkzLDEuODEtNi44LDUuNDItOC42MSwxLjQ1LS43Miw0Ljg0LTEuNjcsMTAuMTctMi44NSwzLjYxLS44MSw1LjQyLTEuOTcsNS40Mi0zLjQ2LDAtMi4wOC0xLjktMy4xMi01LjY5LTMuMTItMi44MiwwLTUuNjYuNTUtOC41MiwxLjY2aDBjLS4xMi4wNS0uMjYuMDgtLjQuMDgtLjQxLDAtLjc3LS4yNi0uOTItLjYzbC0xLjk1LTQuMzJoMGMtLjA2LS4xMy0uMS0uMjgtLjEtLjQzaDBjMC0uNDMuMjgtLjguNjYtLjkzLDMuOTUtMS42Niw4LjA4LTIuNDksMTIuMzgtMi40OSwzLjg0LDAsNi44Ny44Niw5LjA4LDIuNTgsMi4zOSwxLjksMy41OSw0LjcyLDMuNTksOC40N3YxNy40MmMwLC43My4xMSwxLjg4LjM1LDMuNDQsMCwuMDQsMCwuMDksMCwuMTMsMCwuNDUtLjMuODMtLjcyLjk1WiIvPgogIDxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xNy44OSw0NC41NmMtLjEyLS4xNi0uMi0uMzctLjItLjU5cy4wOC0uNDUuMjItLjYxbDIuOTQtMy45MWMuMTMtLjE2LjIxLS4zNy4yMS0uNiwwLS41My0uNDMtLjk2LS45Ni0uOTYtLjA5LDAtLjE4LjAxLS4yNi4wNGgwcy00LjY4LDEuNDUtNC42OCwxLjQ1aDBjLS4xMS4wNC0uMjMuMDctLjM2LjA3LS4zMiwwLS42MS0uMTYtLjc5LS4zOWgwcy0yLjc5LTMuOTgtMi43OS0zLjk4Yy0uMTctLjI4LS40OC0uNDctLjgzLS40Ny0uNTMsMC0uOTYuNDMtLjk3Ljk2aDB2NC43OHMwLC4wNSwwLC4wOGMwLC40NS0uMzEuODQtLjczLjk1bC02LjA5LDEuODdjLS4xNC4wNS0uMjkuMDgtLjQ0LjA4LS42OSwwLTEuMjQtLjU0LTEuMjctMS4yMmgwdi05LjZoMHMwLDAsMCwwYzAtLjY0LjQ3LTEuMTgsMS4wOS0xLjI2LDQuMjYtLjc3LDcuODUtMS4xNiwxMC43OS0xLjE2LDExLjk4LDAsMTcuOTcsNC40LDE3Ljk3LDEzLjE5LDAsMi4xOS0uNjUsNC4xOS0xLjk1LDYuMDEtLjg4LDEuMjQtMS45NSwyLjI2LTMuMTgsMy4wNmgwYy0uMjguMTctLjQ3LjQ4LS40Ny44NCwwLC40Mi4yNy43OS42NS45MiwxLjc1Ljc0LDMuMiwxLjg1LDQuMzQsMy4zNCwxLjU1LDIuMDMsMi4zMiw0LjQzLDIuMzIsNy4yMSwwLDkuMTEtNi42MSwxMy42Ni0xOS44MSwxMy42Ni0zLjMsMC02Ljg2LS4zNC0xMC42OS0xLjAzaDBjLS42LS4xLTEuMDYtLjYzLTEuMDYtMS4yNmgwczAsMCwwLDB2LTMwLjU4aDBjLjAxLS42OS41OC0xLjI1LDEuMjctMS4yNS4xNiwwLC4zMi4wMy40Ni4wOGw2LjEsMi4wN3MuMDMuMDEuMDUuMDJoLjAyYy4zNy4xNS42My41MS42My45MnY0LjU3YzAsLjUzLjQ0Ljk2Ljk3Ljk2LjMzLDAsLjYyLS4xNy44LS40MmwyLjY4LTMuNTljLjE4LS4yMy40Ni0uMzguNzgtLjM4LjEyLDAsLjI0LjAyLjM1LjA2aDBzNC42NywxLjYsNC42NywxLjZoMGMuMDkuMDMuMTkuMDQuMjkuMDQuNTMsMCwuOTYtLjQzLjk2LS45NiwwLS4yMi0uMDctLjQyLS4yLS41OWwtMi44Mi0zLjk4Wk0xMC41NSw3MC41M2gwYy45NC4xMiwxLjg0LjE4LDIuNjkuMTgsNi45MiwwLDEwLjM4LTIuMjMsMTAuMzgtNi43cy0zLjI4LTYuODMtOS44NC02LjgzaC0zLjFjLS43MSwwLTEuMjguNTctMS4yOCwxLjI4LDAsLjAzLDAsLjA3LDAsLjF2MTAuNzFjMCwuNjYuNSwxLjIsMS4xNCwxLjI3WiIvPgogIDxnPgogICAgPHBhdGggY2xhc3M9InN0MiIgZD0iTTEyNS43Nyw2OC4xMmMwLDMuNDMtMS40Nyw2LjA4LTQuNDEsNy45My0yLjQ5LDEuNDktNS41MSwyLjI0LTkuMDgsMi4yNC0zLjIzLDAtNi42NC0uNjMtMTAuMjEtMS44OC0uNC0uMTMtLjY5LS41LS42OS0uOTRoMGMwLS4xMy4wMi0uMjQuMDYtLjM1bDEuNjctNC40OGgwYy4xNC0uMzcuNS0uNjMuOTItLjYzaDBjLjE0LDAsLjI3LjAzLjM5LjA4aDBjMi43NSwxLjA5LDUuMTQsMS42Myw3LjE3LDEuNjMsMy40MywwLDUuMTUtMS4yNCw1LjE1LTMuNzMsMC0xLjU4LTEuMjktMi45OC0zLjg2LTQuMi00LjItMS45OS02LjU1LTMuMTYtNy4wNS0zLjUzLTIuNTgtMS45LTMuODYtNC40My0zLjg2LTcuNTlzMS40Mi01LjcyLDQuMjctNy41MmMyLjM1LTEuNDksNS4xMS0yLjI0LDguMjctMi4yNHM2LjMuNTYsOC45NSwxLjY3aDBjLjMzLjE2LjU2LjUuNTYuODksMCwuMTMtLjAzLjI1LS4wNy4zN2wtMS42Myw0LjQ1Yy0uMTMuNC0uNS42OS0uOTQuNjloMGMtLjEyLDAtLjI0LS4wMi0uMzQtLjA2LTIuMzktLjgyLTQuNTYtMS4yMi02LjUyLTEuMjItMi44LDAtNC4yLDEuMDItNC4yLDMuMDUsMCwxLjQ1LDEuMzMsMi43MSw0LDMuOCw0LjA3LDEuNjMsNi41NSwyLjc2LDcuNDYsMy4zOSwyLjY3LDEuOTQsNCw0LjY4LDQsOC4yIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMTAwLjMsMzUuNzFjMCwxLjQtLjQ5LDIuNTQtMS40NiwzLjQyLS45Ny44OC0yLjE2LDEuMzItMy41NiwxLjMycy0yLjU2LS40NC0zLjQ5LTEuMzJjLS45My0uODgtMS4zOS0yLjAyLTEuMzktMy40MnMuNDYtMi41LDEuMzktMy40MmMuOTMtLjkzLDIuMDktMS4zOSwzLjQ5LTEuMzlzMi41My40NiwzLjUzLDEuMzljLjk5LjkzLDEuNDksMi4wNywxLjQ5LDMuNDIiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik02Ni4yNiw0My42NGgzLjc1di04LjMxYzAtLjUzLjQ0LS45Ny45Ny0uOTdoNi4yMWMuNTMsMCwuOTcuNDQuOTcuOTd2OC4zMWg4LjM4Yy42MiwwLDEuMTMuNTEsMS4xMywxLjEzdjQuNzhjMCwuNjItLjUxLDEuMTMtMS4xMywxLjEzaC04LjM4djEuNTFzMCwuMDUsMCwuMDd2MTYuNDdjMCwxLjk0LDEuMDQsMi45MSwzLjEyLDIuOTEsMS4yMywwLDIuOTMtLjM1LDUuMS0xLjA0aDBjLjEtLjAzLjItLjA1LjMxLS4wNS40NCwwLC44Mi4yOS45NC43aDBsMS42LDQuN2gwYy4wMy4wOS4wNC4xOS4wNC4yOWgwYzAsLjQ1LS4yOS44Mi0uNjkuOTVoMGMtMy4yNywxLjA2LTUuOTgsMS41OC04LjEzLDEuNTgtNi45NiwwLTEwLjQ0LTMuMTQtMTAuNDQtOS40MnYtMTcuMDFzLS4wMS0uMS0uMDEtLjE0di0xLjUxaC0zLjY2Yy0uNjIsMC0xLjEyLS41MS0xLjEyLTEuMTN2LTQuODdjMC0uNTcuNDctMS4wNCwxLjA0LTEuMDQiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik05Mi4zLDQzLjY2aDYuMWMuNTcsMCwxLjAzLjQ2LDEuMDMsMS4wM3YzMS44M2MwLC41Ny0uNDYsMS4wMy0xLjAzLDEuMDNoLTYuMWMtLjU3LDAtMS4wMy0uNDYtMS4wMy0xLjAzdi0zMS44M2MwLS41Ny40Ni0xLjAzLDEuMDMtMS4wMyIvPgogICAgPHBhdGggY2xhc3M9InN0MiIgZD0iTTEyNy4xLDQzLjY0aDMuNzV2LTguMzFjMC0uNTMuNDQtLjk3Ljk3LS45N2g2LjIxYy41MywwLC45Ny40NC45Ny45N3Y4LjMxaDguMzhjLjYyLDAsMS4xMy41MSwxLjEzLDEuMTN2NC43OGMwLC42Mi0uNTEsMS4xMy0xLjEzLDEuMTNoLTguMzh2MS41MXMwLC4wNSwwLC4wN3YxNi40N2MwLDEuOTQsMS4wNCwyLjkxLDMuMTIsMi45MSwxLjIzLDAsMi45My0uMzUsNS4xLTEuMDRoMGMuMS0uMDMuMi0uMDUuMzEtLjA1aDBjLjQ0LDAsLjgyLjI5Ljk0LjdoMGwxLjYsNC43aDBjLjAzLjA5LjA0LjE5LjA0LjI5aDBjMCwuNDUtLjI5LjgyLS42OS45NWgwYy0zLjI3LDEuMDYtNS45OCwxLjU4LTguMTMsMS41OC02Ljk2LDAtMTAuNDQtMy4xNC0xMC40NC05LjQydi0xNy4wMXMtLjAxLS4xLS4wMS0uMTR2LTEuNTFoLTMuNjZjLS42MiwwLTEuMTItLjUxLTEuMTItMS4xM3YtNC44N2MwLS41Ny40Ny0xLjA0LDEuMDQtMS4wNCIvPgogICAgPHBhdGggY2xhc3M9InN0MiIgZD0iTTE3MS42NSw2MS44MWgwYy4xMy0uMDYuMjctLjEuNDMtLjEuNTQsMCwuOTkuNDUuOTkuOTksMCwuMDMsMCwuMDYsMCwuMDl2Ni40OGMwLC4xMiwwLC4yNy4wMy40NSwwLC4wNCwwLC4wOSwwLC4xMywwLC40Ni0uMzIuODUtLjc1Ljk2aDBjLTEuNy40Ny0zLjM4LjctNS4wNS43LTQuMiwwLTYuMzEtMS4zOC02LjMxLTQuMTQsMC0xLjQuODQtMi40OSwyLjUxLTMuMjUuNzItLjMyLDIuNDYtLjc5LDUuMjItMS40MiwxLjItLjI3LDIuMTctLjU3LDIuOTItLjg5TTE4MC44Myw3NS45Yy01LjQxLDEuNi05Ljk1LDIuMzktMTMuNiwyLjM5LTMuOTgsMC03LjMyLS43Mi0xMC4wMy0yLjE3LTMuNDMtMS44NS01LjE1LTQuNTYtNS4xNS04LjE0LDAtMy45MywxLjgxLTYuOCw1LjQyLTguNjEsMS40NS0uNzIsNC44NC0xLjY3LDEwLjE3LTIuODUsMy42Mi0uODEsNS40Mi0xLjk3LDUuNDItMy40NiwwLTIuMDgtMS45LTMuMTItNS42OS0zLjEyLTIuODIsMC01LjY2LjU1LTguNTEsMS42NmgwYy0uMTIuMDUtLjI2LjA4LS40LjA4LS40MSwwLS43Ny0uMjYtLjkyLS42M2wtMS45NS00LjMyaDBjLS4wNi0uMTMtLjEtLjI4LS4xLS40M2gwYzAtLjQzLjI4LS44LjY2LS45MywzLjk1LTEuNjYsOC4wOC0yLjQ5LDEyLjM3LTIuNDksMy44NCwwLDYuODcuODYsOS4wOCwyLjU4LDIuNCwxLjksMy41OSw0LjcyLDMuNTksOC40N3YxNy40MmMwLC43My4xMiwxLjg4LjM1LDMuNDQsMCwuMDQsMCwuMDksMCwuMTMsMCwuNDUtLjMuODMtLjcyLjk1WiIvPgogICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTE4Mi40LDExMi4zMmMtMS4wNS4zNi0yLjA1LjU0LTMuMDIuNTQtMi4yMSwwLTMuMzItMS4wNS0zLjMyLTMuMTR2LTE5LjM2aDMuNjN2MTguNTJjMCwuNjMuMjQuOTQuNzIuOTQuMjQsMCwuNjItLjExLDEuMTUtLjMzbC44NSwyLjg0Wk0xNzMuMDUsMTEyLjUzaC0zLjYydi0xNS4xaDMuNjJ2MTUuMVpNMTczLjQxLDkyLjI2YzAsLjYyLS4yMiwxLjEzLS42NSwxLjUyLS40My4zOS0uOTYuNTktMS41OS41OXMtMS4xNC0uMi0xLjU2LS41OWMtLjQxLS4zOS0uNjItLjktLjYyLTEuNTJzLjIxLTEuMTEuNjItMS41M2MuNDEtLjQxLjkzLS42MiwxLjU2LS42MnMxLjEzLjIxLDEuNTcuNjJjLjQ0LjQxLjY2LjkyLjY2LDEuNTNaTTE2Ny4wOCwxMDguMzNjMCwxLjUzLS42NiwyLjcxLTEuOTYsMy41My0xLjExLjY2LTIuNDYsMS00LjA1LDFzLTMuMjMtLjMzLTQuOTgtMWwxLjA2LTIuODRjMS40MS42LDIuNjIuOTEsMy42Mi45MSwxLjUzLDAsMi4zLS41NSwyLjMtMS42NiwwLS43LS41Ny0xLjMzLTEuNzItMS44Ny0xLjg3LS44OS0yLjkyLTEuNDEtMy4xNC0xLjU3LTEuMTUtLjg1LTEuNzItMS45Ny0xLjcyLTMuMzhzLjYzLTIuNTUsMS45LTMuMzVjMS4wNS0uNjYsMi4yOC0xLDMuNjktMSwxLjYzLDAsMy4wOC4zLDQuMzUuOTFsLTEuMDMsMi44MWMtMS4yMy0uNDYtMi4zNC0uNjktMy4zMi0uNjktMS4yNSwwLTEuODcuNDUtMS44NywxLjM2LDAsLjY0LjYsMS4yMSwxLjc4LDEuNjksMS44MS43MiwyLjkyLDEuMjMsMy4zMiwxLjUxLDEuMTkuODcsMS43OCwyLjA4LDEuNzgsMy42NVpNMTUwLjU0LDEwOS40MmMtLjA0LS4yNi0uMDYtLjQ1LS4wNi0uNTd2LTMuNzJjLS4zLjMtLjk1LjU2LTEuOTMuNzgtMS4yMy4yOC0yLC40OS0yLjMzLjY0LS43NC4zNC0xLjEyLjgyLTEuMTIsMS40NSwwLDEuMjMuOTQsMS44NCwyLjgxLDEuODQuODcsMCwxLjc0LS4xNCwyLjYzLS40MlpNMTU0LjMyLDExMS42OGMtMi41OC43OS00LjcyLDEuMTgtNi40MywxLjE4cy0zLjI2LS4zMi00LjQ3LS45N2MtMS41My0uODMtMi4zLTIuMDMtMi4zLTMuNjIsMC0xLjc1LjgxLTMuMDMsMi40Mi0zLjg0LjY0LS4zMiwyLjE1LS43NCw0LjUzLTEuMjcsMS42MS0uMzYsMi40Mi0uODgsMi40Mi0xLjU0LDAtLjkzLS44NS0xLjM5LTIuNTQtMS4zOS0xLjM5LDAtMi43OS4zLTQuMi45MWwtMS4yNC0yLjc1YzEuODktLjg3LDMuODgtMS4zLDUuOTUtMS4zLDEuNzEsMCwzLjA2LjM4LDQuMDUsMS4xNSwxLjA3Ljg1LDEuNiwyLjExLDEuNiwzLjc4djcuNzZjMCwuMzguMDcsMS4wMi4yMSwxLjlaTTE0MS44OCw5Ny40M2wtMS4wOSwzLjExYy0uNjQtLjItMS4zMS0uMy0xLjk5LS4zLS45NywwLTEuODcuMTMtMi43Mi4zOS4wMi4xNC4wMy4yNC4wMy4zdjExLjZoLTMuNjJ2LTExLjUxYzAtLjQ2LS4wOS0xLjIyLS4yNy0yLjI2LDIuNjYtMS4xMSw0Ljk1LTEuNjYsNi44OS0xLjY2LDEuMDEsMCwxLjkzLjExLDIuNzguMzNaTTEyNi40LDEwNi41NWMwLTIuMDEtMS40NS0zLjAyLTQuMzUtMy4wMmgtMS45M3Y1LjgzYy42LjEsMS4xNy4xNSwxLjY5LjE1LDMuMDYsMCw0LjU5LS45OSw0LjU5LTIuOTZaTTEyNS42OCw5Ny40OWMwLTEuMDktLjQtMS44NC0xLjIxLTIuMjctLjU4LS4yOC0xLjQ4LS40Mi0yLjY5LS40Mi0uNSwwLTEuMDYuMDUtMS42Ni4xNXY1LjMyaDEuODRjMi40OCwwLDMuNzItLjkzLDMuNzItMi43OFpNMTMwLjMsMTA2LjgyYzAsNC4wMy0yLjkyLDYuMDQtOC43Niw2LjA0LTEuNTksMC0zLjMyLS4xOC01LjItLjU0di0yMC4xOGMyLjA5LS40LDMuODUtLjYsNS4yNi0uNiw1LjMsMCw3Ljk0LDEuOTQsNy45NCw1LjgzLDAsLjk3LS4yOSwxLjg1LS44NiwyLjY2LS41Ny44MS0xLjMxLDEuNC0yLjIyLDEuNzh2LjA2YzEuMTkuMjgsMi4xMi44NywyLjgxLDEuNzcuNjguOSwxLjAzLDEuOTYsMS4wMywzLjE5WiIvPgogICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTE3OC4yNywxNC42MmMwLTEuNTktLjM1LTIuODktMS4wNi0zLjktLjc3LTEuMDktMS44NC0xLjYzLTMuMjMtMS42M3MtMi40Ny41NC0zLjIzLDEuNjNjLS43MywxLjAxLTEuMDksMi4zMS0xLjA5LDMuOXMuMzYsMi44OSwxLjA5LDMuOWMuNzYsMS4wOSwxLjg0LDEuNjMsMy4yMywxLjYzczIuNDctLjU0LDMuMjMtMS42M2MuNy0xLjAxLDEuMDYtMi4zMSwxLjA2LTMuOU0xODEuMywxNC42MmMwLDIuMzEtLjY4LDQuMjEtMi4wNCw1LjY4LTEuMzYsMS40Ny0zLjEzLDIuMjEtNS4zLDIuMjFzLTMuOTQtLjczLTUuMjktMi4yMWMtMS4zNS0xLjQ3LTIuMDItMy4zNi0yLjAyLTUuNjhzLjY3LTQuMjEsMi4wMi01LjY4YzEuMzUtMS40NywzLjExLTIuMiw1LjI5LTIuMnMzLjk0LjczLDUuMywyLjJjMS4zNiwxLjQ3LDIuMDQsMy4zNiwyLjA0LDUuNjhaTTE2NC4wNiwyMi4xN2gtMi43MlY3LjA3aDIuNzJ2MTUuMVpNMTY0LjQyLDEuOWMwLC40OC0uMTcuODgtLjUxLDEuMTktLjM0LjMxLS43Ny40Ny0xLjI3LjQ3cy0uODktLjE2LTEuMjItLjQ3Yy0uMzMtLjMxLS41LS43MS0uNS0xLjE5cy4xNy0uODkuNS0xLjIxYy4zMy0uMzIuNzQtLjQ4LDEuMjItLjQ4cy45LjE2LDEuMjUuNDhjLjM1LjMyLjUzLjczLjUzLDEuMjFaTTE1Ni4xMywyNC43N2MwLS45MS0uODUtMS41Ni0yLjU0LTEuOTYtMS4yNS0uMjItMi40OS0uNDMtMy43MS0uNjMtMS43NS41Ni0yLjYzLDEuNDYtMi42MywyLjY5LDAsLjg1LjU2LDEuNDcsMS42OSwxLjg3LjgxLjI4LDEuNzMuNDIsMi43OC40MnMxLjk2LS4xNSwyLjc1LS40NWMxLjExLS40LDEuNjYtMS4wNSwxLjY2LTEuOTNaTTE1NS4xLDEyLjMyYzAtMS4wMS0uMzItMS44LS45NS0yLjM5LS42My0uNTgtMS40NS0uODgtMi40Ni0uODhzLTEuODMuMjktMi40Ni44OGMtLjYzLjU4LS45NSwxLjM4LS45NSwyLjM5cy4zMSwxLjguOTQsMi4zN2MuNjIuNTcsMS40NS44NiwyLjQ4Ljg2czEuODUtLjI5LDIuNDgtLjg2Yy42Mi0uNTcuOTQtMS4zNi45NC0yLjM3Wk0xNTguOTcsMjQuNjJjMCwxLjY3LS44NCwyLjkzLTIuNTEsMy43OC0xLjI5LjY0LTIuODcuOTctNC43NC45Ny0xLjc3LDAtMy4yOS0uMjgtNC41Ni0uODUtMS42Ny0uNzYtMi41MS0xLjkzLTIuNTEtMy41LDAtMS45NSwxLjItMy4yOSwzLjU5LTQuMDItLjQ4LS40OC0uNzMtMS4wNi0uNzMtMS43MiwwLS44MS40MS0xLjQ5LDEuMjQtMi4wNS0yLjA5LS45Ny0zLjE0LTIuNjEtMy4xNC00LjkyLDAtMS42OS41OS0zLjA2LDEuNzgtNC4xMSwxLjEzLS45NywyLjU2LTEuNDUsNC4yOS0xLjQ1LjM0LDAsLjg0LjA1LDEuNS4xNy42NS4xMSwxLjE0LjE3LDEuNDYuMTdoNC4yNnYyLjE0Yy0xLjE3LDAtMS45Ni0uMDktMi4zOS0uMjcsMCwuMDQtLjAyLjA2LS4wNi4wNi44NywxLjA5LDEuMywyLjE4LDEuMywzLjI5LDAsMS41MS0uNDksMi43Ni0xLjQ3LDMuNzQtLjk4Ljk5LTIuMjMsMS41Ni0zLjc2LDEuNzItLjM2LjA0LS45LjA2LTEuNi4wNi0uNjQuMy0uOTcuNjUtLjk3LDEuMDYsMCwuNjQuNzcsMS4xLDIuMzMsMS4zNiwyLjMyLjM4LDMuNzcuNyw0LjM1Ljk3LDEuNTUuNjYsMi4zMywxLjgsMi4zMywzLjQxWk0xNDAuNDMsMS45YzAsLjM0LS4xNi42Mi0uNDguODVsLTMuNjgsMi41MS0uOTctMS4xMiwyLjk5LTMuMjljLjE4LS4yLjQ0LS4zLjc4LS4zLjM2LDAsLjY4LjE0Ljk1LjQyLjI3LjI4LjQxLjU5LjQxLjk0Wk0xNDAuOTUsMTMuMzVjLS4wMi0xLjIxLS4zMi0yLjIxLS45MS0yLjk5LS42NC0uODctMS41NS0xLjMtMi43Mi0xLjNzLTIuMDIuNDEtMi42NywxLjIyYy0uNjUuODItMSwxLjg0LTEuMDQsMy4wN2g3LjM0Wk0xNDMuODIsMTMuOWMwLC40Ni0uMDUsMS4wMi0uMTUsMS42NmgtMTAuMDZjLjA4LDEuMzkuNTIsMi40OSwxLjMzLDMuMjkuODUuODcsMS45NywxLjMsMy4zOCwxLjMsMS4yNSwwLDIuNDUtLjIzLDMuNTktLjY5bC44NSwyLjA1Yy0xLjQ1LjY2LTMuMDEsMS00LjY4LDEtMi4yNiwwLTQuMDYtLjc0LTUuNDEtMi4yNC0xLjM1LTEuNDktMi4wMi0zLjM4LTIuMDItNS42OHMuNTQtNC4wNCwxLjYzLTUuNDdjMS4yMS0xLjU5LDIuODgtMi4zOSw1LjAxLTIuMzlzMy42Ny42OSw0Ljg2LDIuMDhjMS4xMSwxLjI5LDEuNjYsMi45OCwxLjY2LDUuMDhaTTEyOS44MSwyMi4wNWMtLjkxLjMtMS43LjQ1LTIuMzkuNDUtMS45NywwLTIuOTYtLjk3LTIuOTYtMi45VjBoMi43MnYxOS4wOWMwLC43Mi4zLDEuMDkuOTEsMS4wOS4zNiwwLC43My0uMDgsMS4wOS0uMjRsLjYzLDIuMTFaTTExOS4wNywxNC42MmMwLTEuNTktLjM1LTIuODktMS4wNi0zLjktLjc3LTEuMDktMS44NC0xLjYzLTMuMjMtMS42M3MtMi40Ny41NC0zLjIzLDEuNjNjLS43MywxLjAxLTEuMDksMi4zMS0xLjA5LDMuOXMuMzYsMi44OSwxLjA5LDMuOWMuNzYsMS4wOSwxLjg0LDEuNjMsMy4yMywxLjYzczIuNDctLjU0LDMuMjMtMS42M2MuNy0xLjAxLDEuMDYtMi4zMSwxLjA2LTMuOVpNMTIyLjA5LDE0LjYyYzAsMi4zMS0uNjgsNC4yMS0yLjA0LDUuNjgtMS4zNiwxLjQ3LTMuMTMsMi4yMS01LjMsMi4yMXMtMy45NC0uNzMtNS4yOS0yLjIxYy0xLjM1LTEuNDctMi4wMi0zLjM2LTIuMDItNS42OHMuNjgtNC4yMSwyLjAyLTUuNjhjMS4zNS0xLjQ3LDMuMTEtMi4yLDUuMjktMi4yczMuOTQuNzMsNS4zLDIuMmMxLjM2LDEuNDcsMi4wNCwzLjM2LDIuMDQsNS42OFpNMTA3LjQ5LDIuNjlsLTEuMDksMi4xNWMtMS41NS0uNzQtMy4wNC0xLjEyLTQuNDctMS4xMi0yLjI0LDAtNC4wMy44LTUuMzgsMi4zOS0xLjI3LDEuNTEtMS45LDMuNC0xLjksNS42OHMuNjQsNC4xOCwxLjkzLDUuNzFjMS4zOSwxLjYzLDMuMjEsMi40NSw1LjQ3LDIuNDUsMS4zMywwLDIuNzItLjI5LDQuMTctLjg4bC45MSwyLjI2Yy0xLjc1Ljc5LTMuNTMsMS4xOC01LjM1LDEuMTgtMy4wMiwwLTUuNDktMS4wNi03LjQtMy4xNy0xLjg1LTIuMDUtMi43OC00LjYtMi43OC03LjY0cy45NC01LjU3LDIuODItNy41NGMxLjg4LTEuOTYsNC4zNS0yLjk1LDcuMzktMi45NSwxLjgxLDAsMy43LjQ5LDUuNjgsMS40OFoiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yODMuMjMsOS41NmMtMTQuNTUtNC4zOC0yNy43OC01Ljk0LTM5LjIxLTUuOTdoMHMtLjA5LDAtLjA5LDBoLS4wOWMtMTEuNDMuMDMtMjQuNjUsMS42LTM5LjIxLDUuOTctMi4xNy41Ny0zLjc4LDIuNjItMy44Miw1LjA4aC0uMDFjLS40OCw2LjgtMS4yNCw0MC45Ny0uMDgsNDcuMjYuNDQsMS43OSwyLjk5LDI4LjMsNDAuMzIsNDkuMjQuNzcuNSwxLjY3Ljc5LDIuNjUuNzkuMDgsMCwuMTYsMCwuMjQsMCwuMDgsMCwuMTYsMCwuMjQsMCwuOTcsMCwxLjg4LS4yOSwyLjY1LS43OSwzNy4zMy0yMC45NCwzOS44OC00Ny40NSw0MC4zMi00OS4yNCwxLjE1LTYuMy4zOS00MC40Ni0uMDktNDcuMjZoLS4wMWMtLjAzLTIuNDYtMS42NS00LjUxLTMuODItNS4wOCIvPgogICAgPHBhdGggY2xhc3M9InN0MiIgZD0iTTI4My4yMyw5LjU2Yy0xNC41NS00LjM4LTI3Ljc4LTUuOTQtMzkuMjEtNS45N2gwcy0uMDksMC0uMDksMGgtLjA5Yy0xMS40My4wMy0yNC42NSwxLjYtMzkuMjEsNS45Ny0yLjE3LjU3LTMuNzgsMi42Mi0zLjgyLDUuMDhoLS4wMWMtLjQ4LDYuOC0xLjI0LDQwLjk3LS4wOCw0Ny4yNi40NCwxLjc5LDIuOTksMjguMyw0MC4zMiw0OS4yNC43Ny41LDEuNjcuNzksMi42NS43OS4wOCwwLC4xNiwwLC4yNCwwLC4wOCwwLC4xNiwwLC4yNCwwLC45NywwLDEuODgtLjI5LDIuNjUtLjc5LDM3LjMzLTIwLjk0LDM5Ljg4LTQ3LjQ1LDQwLjMyLTQ5LjI0LDEuMTUtNi4zLjM5LTQwLjQ2LS4wOS00Ny4yNmgtLjAxYy0uMDMtMi40Ni0xLjY1LTQuNTEtMy44Mi01LjA4Ii8+CiAgICA8cGF0aCBjbGFzcz0ic3QzIiBkPSJNMjM3Ljk2LDc5LjI4aDBjMS4xOC4xNSwyLjMxLjIzLDMuMzguMjMsOC42OSwwLDEzLjA0LTIuOCwxMy4wNC04LjQxcy00LjEyLTguNTgtMTIuMzUtOC41OGgtMy44OWMtLjg5LDAtMS42LjcyLTEuNiwxLjYsMCwuMDQsMCwuMDgsMCwuMTJ2MTMuNDRjMCwuODMuNjIsMS41MSwxLjQzLDEuNTlNMjQ3LjE3LDQ2LjY3Yy0uMTYtLjIxLS4yNS0uNDctLjI1LS43NHMuMS0uNTYuMjctLjc3bDMuNjktNC45MWgwYy4xNi0uMjEuMjYtLjQ3LjI2LS43NSwwLS42Ny0uNTQtMS4yMS0xLjIxLTEuMjEtLjExLDAtLjIyLjAyLS4zMy4wNWgwcy01Ljg3LDEuODItNS44NywxLjgyaDBjLS4xNC4wNS0uMjkuMDgtLjQ1LjA4LS40LDAtLjc2LS4xOS0uOTktLjQ5aDBzLTMuNTEtNS0zLjUxLTVjLS4yMS0uMzUtLjYtLjU5LTEuMDQtLjU5LS42NywwLTEuMjEuNTQtMS4yMSwxLjIxaDB2Ni4wMXMwLC4wNiwwLC4xYzAsLjU3LS4zOSwxLjA1LS45MSwxLjE5bC03LjY0LDIuMzVjLS4xNy4wNi0uMzYuMS0uNTUuMS0uODYsMC0xLjU2LS42OC0xLjYtMS41M2gwdi0xMi4wNWgwYzAtLjgyLjU5LTEuNDksMS4zNy0xLjYsNS4zNC0uOTcsOS44Ni0xLjQ2LDEzLjU1LTEuNDYsMTUuMDQsMCwyMi41Niw1LjUyLDIyLjU2LDE2LjU2LDAsMi43NC0uODEsNS4yNi0yLjQ0LDcuNTUtMS4xMSwxLjU2LTIuNDQsMi44NC0zLjk5LDMuODRoMGMtLjM1LjIyLS41OS42MS0uNTksMS4wNSwwLC41My4zNC45OS44MSwxLjE2LDIuMi45Myw0LjAyLDIuMzMsNS40NSw0LjIsMS45NCwyLjU0LDIuOTIsNS41NiwyLjkyLDkuMDUsMCwxMS40NC04LjI5LDE3LjE1LTI0Ljg4LDE3LjE1LTQuMTQsMC04LjYxLS40My0xMy40Mi0xLjI5aDBjLS43Ni0uMTMtMS4zMy0uNzktMS4zMy0xLjU4aDBzMC0uMDEsMC0uMDF2LTM4LjM5aDBjLjAyLS44Ny43My0xLjU3LDEuNi0xLjU3LjIsMCwuNC4wNC41Ny4xMWw3LjY2LDIuNnMuMDQuMDEuMDYuMDJoLjAyYy40Ni4xOS43OS42My43OSwxLjE2djUuNzRjMCwuNjYuNTUsMS4yLDEuMjEsMS4yLjQyLDAsLjc4LS4yMSwxLS41M2wzLjM2LTQuNTFoMGMuMjMtLjI5LjU4LS40OC45OC0uNDguMTUsMCwuMy4wMy40NC4wOGgwczUuODYsMi4wMSw1Ljg2LDIuMDFoMGMuMTIuMDQuMjQuMDYuMzcuMDYuNjcsMCwxLjIxLS41NCwxLjIxLTEuMjEsMC0uMjgtLjA5LS41My0uMjUtLjc0aDBsLTMuNTQtNVoiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDQiIGQ9Ik0yMTMuOTksMTcuNDJsLS43Miw1LjkxYy0uMDEuMTMtLjExLjIzLS4yMy4yNi0uMTguMDUtLjM2LjA3LS41My4wNi0uMTcsMC0uMzUtLjA1LS41MS0uMTItLjEyLS4wNS0uMjQtLjEyLS4zNC0uMTktLjEtLjA4LS4xOS0uMTctLjI3LS4yN2wtMy4xMi00LjEyYy0uMS0uMTQtLjA3LS4zMy4wNi0uNDMuMDMtLjAyLjA3LS4wNC4xMS0uMDVsMS4wOC0uMjljLjEzLS4wMy4yNi4wMi4zNC4xM2wyLjE1LDIuODguMzQtMy41NWMuMDEtLjEzLjExLS4yNC4yMy0uMjdsMS4wMi0uMjdjLjE2LS4wNC4zMy4wNS4zOC4yMnYuMTJaTTIxOS42NSwyMS44OWwtMy4xNy43MWMtLjE3LjA0LS4zMy0uMDctLjM3LS4yM2wtMS4xOS01LjMxYy0uMDQtLjE3LjA3LS4zMy4yMy0uMzdsMy4xLS42OWMuMTctLjA0LjMzLjA3LjM3LjIzbC4xOS44NGMuMDQuMTYtLjA3LjMzLS4yMy4zN2wtMS44My40MS4xNi43MSwxLjQ4LS4zM2MuMTYtLjA0LjMzLjA3LjM3LjIzbC4xOC44MWMuMDQuMTYtLjA3LjMzLS4yMy4zN2wtMS40OC4zMy4yMS45MiwxLjktLjQzYy4xNy0uMDQuMzMuMDcuMzcuMjNsLjE5Ljg0Yy4wNC4xNy0uMDcuMzMtLjIzLjM3Wk0yMjUuMzcsMjAuODdsLTEuMTYuMmMtLjEyLjAyLS4yMy0uMDMtLjMtLjExLS40Ni0uNTItMS4wNy0xLjMzLTEuNTYtMS43N2gtLjA5cy4zMiwxLjg2LjMyLDEuODZjLjAzLjE3LS4wOC4zMy0uMjUuMzVsLS45OC4xN2MtLjE3LjAzLS4zMy0uMDktLjM1LS4yNWwtLjkyLTUuMjljLS4wMy0uMTUuMDYtLjI5LjItLjM0LjI1LS4xLjQ5LS4xOS43Mi0uMjYuMjQtLjA3LjQ3LS4xMy43LS4xN2guMDFjLjc3LS4xMywxLjM4LS4wOCwxLjg0LjE3aDBjLjQ4LjI2Ljc4LjcyLjg5LDEuMzUuMDQuMjEuMDQuNDIsMCwuNjItLjA0LjItLjExLjQtLjIxLjU5di4wMmMtLjEyLjE4LS4yNC4zMy0uMzguNDZsLS4wMi4wMiwxLjcxLDEuODdjLjExLjEyLjEuMzItLjAyLjQzLS4wNS4wNC0uMS4wNy0uMTYuMDhaTTIyMi45NCwxNy4xYy0uMDMtLjE4LS4xMS0uMy0uMjItLjM2aC0uMDFjLS4xNS0uMDgtLjM4LS4wOS0uNjktLjAzbC0uMTguMDQuMjEsMS4yMi4xNi0uMDJjLjEzLS4wMi4yNS0uMDYuMzUtLjExaC4wMmMuMDgtLjA1LjE2LS4xMS4yMi0uMTguMDYtLjA3LjExLS4xNi4xMy0uMjQuMDItLjA5LjAyLS4yLDAtLjMxWk0yMjcuODgsMjAuNDdsLS45OS4xNGMtLjE3LjAyLS4zMi0uMDktLjM1LS4yNmwtLjc4LTUuMzljLS4wMi0uMTcuMDktLjMzLjI2LS4zNWwuOTktLjE0Yy4xNy0uMDIuMzIuMDkuMzUuMjZsLjc4LDUuMzljLjAyLjE3LS4wOS4zMy0uMjYuMzVaTTIzMy4xNiwxNS4yNGwtMS4zOS4xNS40NSw0LjI1Yy4wMi4xNy0uMTEuMzItLjI3LjM0bC0uOTkuMTFjLS4xNy4wMi0uMzItLjExLS4zNC0uMjdsLS40NS00LjI1LTEuMjkuMTRjLS4xNy4wMi0uMzItLjEtLjM0LS4yN2wtLjA5LS44NWMtLjAyLS4xNy4xLS4zMi4yNy0uMzRsNC4yOC0uNDZjLjE3LS4wMi4zMi4xMS4zNC4yN2wuMDkuODVjLjAyLjE3LS4xLjMyLS4yNy4zNFpNMjM5LjQ3LDE5LjM5bC0xLjExLjA3Yy0uMTQsMC0uMjYtLjA3LS4zLS4xOWwtLjUzLTEuMTQtMS42OC4xLS4zOSwxLjIxYy0uMDQuMTItLjE1LjItLjI3LjIxbC0xLjA2LjA3Yy0uMTcsMC0uMzItLjEyLS4zMy0uMjl2LS4xMnMxLjkzLTUuNTcsMS45My01LjU3Yy4wNC0uMTIuMTUtLjIuMjctLjIxbC45NS0uMDZjLjEzLDAsLjI2LjA3LjMuMTlsMi40OCw1LjI5Yy4wNy4xNSwwLC4zNC0uMTUuNDFsLS4xMS4wM1pNMjM2Ljk1LDE2Ljc4bC0uNC0uODYtLjI5LjkuNjgtLjA0Wk0yNDQuNTIsMTcuNTFjMCwuMzEtLjA2LjU5LS4xOS44NC0uMTMuMjUtLjMyLjQ3LS41OC42NWgwYy0uMjIuMTYtLjQ2LjI3LS43Mi4zNWgtLjAxYy0uMjUuMDgtLjUzLjEyLS44My4xMi0uMjgsMC0uNTYtLjAyLS44My0uMDYtLjI3LS4wNS0uNTYtLjEyLS44NC0uMjItLjE2LS4wNS0uMjQtLjIyLS4xOS0uMzhsLjIzLS44M2MuMDUtLjE2LjIyLS4yNi4zOC0uMjFoLjAxYy4yNC4wOC40Ny4xNC42OC4xOC4yLjA0LjM4LjA1LjU0LjA1LjEsMCwuMi0uMDEuMjktLjAzaC4wMmMuMDctLjAyLjE0LS4wNS4xOS0uMDguMDYtLjAzLjEtLjA3LjEzLS4xMWgwcy4wMy0uMDkuMDMtLjE1YzAtLjA2LS4wMy0uMTMtLjA5LS4xOXYtLjAyYy0uMDktLjA4LS4yMi0uMTctLjM5LS4yNC0uNDMtLjItLjg0LS4zOS0xLjI2LS42MS0uMjYtLjE4LS40NS0uNC0uNTgtLjY1LS4xMy0uMjUtLjItLjUzLS4yMS0uODUsMC0uMy4wNS0uNTcuMTctLjguMTItLjI0LjMtLjQ0LjU0LS42MS4yLS4xNC40My0uMjUuNjgtLjMyLjI0LS4wNy41MS0uMTEuOC0uMTEuMjMsMCwuNDguMDIuNzQuMDYuMjUuMDUuNTMuMTEuODIuMjEuMTYuMDUuMjUuMjMuMi4zOWwtLjI5LjgyYy0uMDYuMTYtLjIzLjI0LS4zOS4xOWgtLjAxYy0uMjEtLjA3LS40MS0uMTItLjU4LS4xNS0uMTctLjAzLS4zMS0uMDUtLjQzLS4wNS0uMjIsMC0uMzguMDQtLjQ3LjEtLjA1LjA0LS4wOC4xMS0uMDguMiwwLC4wMy4wMi4wNy4wNy4xMi4wOC4wOC4yMi4xNi40LjI0bC44Mi4zN2MuMjIuMS4zNy4xOS40NS4yNGwuMDMuMDJjLjI0LjE4LjQzLjQuNTYuNjUuMTMuMjUuMi41NC4yMS44NlpNMjU1LjE1LDE0LjI3bC0yLjU3LDUuMzRjLS4wNi4xMi0uMTguMTgtLjMuMTctLjE5LS4wMS0uMzYtLjA1LS41Mi0uMTJoLS4wMmMtLjE2LS4wNy0uMy0uMTYtLjQyLS4yOC0uMi0uMTgtLjM0LS4zOS0uNDItLjYzbC0xLjYyLTQuOTFjLS4wNS0uMTYuMDMtLjM0LjE5LS4zOWguMTJzMS4xMS4wNiwxLjExLjA2Yy4xNCwwLC4yNS4xMS4yOC4yNGwxLjExLDMuNDEsMS40Ny0zLjI1Yy4wNS0uMTIuMTgtLjE5LjMtLjE4bDEuMDYuMDdjLjE3LjAxLjMuMTYuMjkuMzMsMCwuMDUtLjAyLjA5LS4wNC4xM1pNMjU2LjkyLDIwLjFsLS45OS0uMTFjLS4xNy0uMDItLjI5LS4xNy0uMjctLjM0bC41OC01LjQyYy4wMi0uMTcuMTctLjI5LjM0LS4yN2wuOTkuMTFjLjE3LjAyLjI5LjE3LjI3LjM0bC0uNTgsNS40MWMtLjAyLjE3LS4xNy4yOS0uMzQuMjdaTTI2My44NywyMC45N2MtLjEyLjAzLS4yNC4wNS0uMzYuMDUtLjEyLDAtLjI0LDAtLjM1LS4wMmgtLjAzYy0uMjgtLjA2LS41My0uMTctLjczLS4zNC0uMi0uMTctLjM3LS40MS0uNDgtLjcxbC0xLjE0LTIuOTItLjQ5LDMuMTZjLS4wMy4xNy0uMTguMjgtLjM1LjI2bC0uOTgtLjE1Yy0uMTctLjAzLS4yOC0uMTgtLjI1LS4zNWwuODMtNS4zOGMuMDMtLjE3LjE4LS4yOC4zNS0uMjZsMS40Ny4yM2MuMTIuMDIuMjIuMTEuMjUuMjJsMS4yNiwzLjQ1LjQ3LTMuMDVjLjAzLS4xNy4xOC0uMjguMzUtLjI2bC45OC4xNWMuMTcuMDMuMjguMTguMjYuMzVsLS44Miw1LjMyYy0uMDIuMTMtLjEyLjIzLS4yNC4yNVpNMjY5LjczLDIxLjg4Yy0uMjguMDctLjU1LjExLS44Mi4xMi0uMjcuMDEtLjU0LDAtLjgtLjA2LS40NC0uMDktLjgzLS4yNC0xLjE2LS40Ni0uMzQtLjIyLS42Mi0uNS0uODUtLjg0LS4yMy0uMzQtLjM3LS43MS0uNDQtMS4xMS0uMDctLjM5LS4wNS0uODEuMDQtMS4yNS4wOS0uNDMuMjMtLjgyLjQ0LTEuMTYuMjEtLjM0LjQ3LS42My43OS0uODZoLjAyYy4zMi0uMjQuNjctLjQsMS4wNS0uNDcuMzgtLjA3Ljc5LS4wNiwxLjIzLjAzLjI3LjA1LjU0LjE0LjguMjcuMjYuMTIuNTIuMjcuNzguNDYuMTQuMS4xNy4yOC4wOC40MmwtLjQ4LjczYy0uMDkuMTQtLjI4LjE4LS40Mi4wOWgwYy0uMzktLjI4LS43NC0uNDUtMS4wNS0uNTEtLjItLjA0LS4zOC0uMDQtLjU1LDAtLjE2LjA0LS4zMS4xMi0uNDUuMjVsLS4wMi4wMmMtLjEzLjExLS4yNC4yNS0uMzIuNC0uMDkuMTctLjE2LjM2LS4yMS41OS0uMDUuMjYtLjA3LjUxLS4wNC43My4wMi4yMS4wOC40LjE4LjU3LjEuMTguMjMuMzIuNC40NC4xOC4xMi4zOS4yLjY0LjI1aC4wMWMuMTUuMDMuMy4wNC40Ni4wNC4xNiwwLC4zMy0uMDMuNS0uMDcuMTYtLjA0LjMzLjA2LjM3LjIybC4xMS44NGMuMDIuMTYtLjA5LjMxLS4yNS4zNFpNMjcyLjMsMjIuODJsLS45Ny0uMjNjLS4xNy0uMDQtLjI3LS4yLS4yMy0uMzdsMS4yNC01LjNjLjA0LS4xNi4yLS4yNy4zNy0uMjNsLjk3LjIzYy4xNy4wNC4yNy4yLjIzLjM3bC0xLjI0LDUuM2MtLjA0LjE2LS4yLjI3LS4zNy4yM1pNMjc5LjA2LDE5LjkybC0xLjM1LS4zNy0xLjE0LDQuMTJjLS4wNC4xNi0uMjEuMjYtLjM4LjIxbC0uOTYtLjI2Yy0uMTYtLjA0LS4yNi0uMjEtLjIxLS4zOGwxLjE0LTQuMTMtMS4yNS0uMzRjLS4xNi0uMDQtLjI2LS4yMS0uMjEtLjM4bC4yMy0uODNjLjA0LS4xNi4yMS0uMjYuMzgtLjIxbDQuMTUsMS4xNGMuMTYuMDUuMjYuMjEuMjEuMzhsLS4yMy44M2MtLjA0LjE2LS4yMS4yNi0uMzguMjFaIi8+CiAgPC9nPgo8L3N2Zz4=" alt="Colégio Batista Brasil" width="210" height="83"></div>
+  <div id="who" class="who" hidden></div>
+ </div>
+ <div class="hero">
+  <h1>Grade de horário 2027</h1>
+  <p>Cada professor escolhe o nome e marca, num horário só, todas as suas turmas: da Educação Infantil ao Ensino Médio. A grade de cada turma se monta sozinha para a coordenação.</p>
+ </div>
+</div>
+</header>
+<nav class="wrap"><div class="tabs" role="tablist">
+ <a href="#preencher" data-v="preencher">Meu horário</a>
+ <a href="#grade" data-v="grade">Grade das turmas</a>
+ <a href="#resumo" data-v="resumo">Resumo</a>
+</div></nav>
+
+<style>
+main{padding:28px 0 60px}
+.note{font-size:14px;color:var(--mute);margin:0}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:24px}
+.banner{border-radius:20px;padding:14px 18px;margin-bottom:18px;font-size:15px;background:var(--warn);color:var(--warnI)}
+.banner.err{background:var(--bad);color:var(--badI)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:22px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
+input,select,textarea{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:10px 14px;font-size:16px;min-height:46px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--yel);outline-offset:1px;border-color:var(--blue)}
+textarea{min-height:46px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;background:var(--sky);color:var(--navy)}
+:root:not([data-theme=light]) .pill{color:light-dark(var(--navy),#cfe6fb)}
+.pill.ok{background:var(--ok);color:var(--okI)}.pill.warn{background:var(--warn);color:var(--warnI)}.pill.bad{background:var(--bad);color:var(--badI)}
+.btn{border:0;border-radius:22px;padding:10px 20px;min-height:44px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:var(--sky);color:inherit}
+.btn.red{background:var(--bad);color:var(--badI)}
+h2{font-size:24px;font-weight:700;color:light-dark(var(--navy),#fff)}
+h3{font-size:18px;font-weight:700;color:light-dark(var(--navy),#fff)}
+.turno{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.turno span{width:12px;height:12px;border-radius:50%;background:var(--yel)}
+table.g{border-collapse:separate;border-spacing:6px;width:100%;min-width:720px;table-layout:fixed}
+table.g th{font-size:13px;font-weight:600;color:var(--mute);text-align:center;padding:4px}
+table.g thead th:first-child{width:130px}table.g th.h{text-align:left;font-size:13px;color:var(--ink);background:var(--sky);border-radius:14px;padding:8px 12px;line-height:1.25}
+table.g th.h small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+table.g td{padding:0;vertical-align:top}
+.cell select{width:100%;border-radius:14px;padding:8px 6px;min-height:46px;font-size:15px;background:var(--bg)}
+.cell select.on{background:var(--ok);border-color:transparent;font-weight:600;color:var(--okI)}
+.cell select.na{background:light-dark(#ececec,#2a3346);border-color:transparent;color:var(--mute)}
+.cell.cf select{background:var(--bad);color:var(--badI);border-color:var(--badI)}
+.fx{border-radius:14px;padding:7px 10px;min-height:46px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;line-height:1.25}
+.fx small{display:block;font-weight:400;opacity:.8;font-size:11px}
+.fx+.fx{margin-top:4px}
+table.t td.x small{display:block}
+.cw{grid-column:1/-1;display:grid;gap:8px}.lbl{font-size:14px;font-weight:600;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .chip{border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 14px;min-height:40px;font-weight:600;font-size:13px;cursor:pointer}
+.chips .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.imp{margin-bottom:22px;background:var(--sky);border-radius:22px;padding:16px;display:grid;gap:8px}
+.side li.hd{background:none;font-weight:700;padding:10px 4px 2px;color:var(--blue)}
+table.t td.e{color:var(--mute);font-size:11px;opacity:.6}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;position:relative}
+.who{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:30px;padding:6px 16px 6px 6px;color:#fff;max-width:100%}
+.who img{width:38px;height:38px;border-radius:50%;flex:none;background:#fff}
+.who div{display:grid;line-height:1.25;min-width:0}
+.who b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who span{font-size:12px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .out{color:#fff;font-size:12px;font-weight:600;margin-left:6px;opacity:.85}.who{padding-left:16px}
+.who em{font-style:normal;font-size:11px;font-weight:700;background:var(--yel);color:#13213f;border-radius:10px;padding:2px 8px;margin-left:4px}
+.gate .av{width:72px;height:72px;border-radius:50%}
+.gate .role{display:inline-block;background:var(--yel);color:#13213f;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700}
+.ident{max-width:620px;margin:0 auto}
+.iform{display:grid;gap:14px;margin-top:16px}
+.iform input[readonly]{opacity:.75}
+.ierr{margin:0;color:var(--badI);font-weight:600;font-size:14px;min-height:1.2em}
+.gate{text-align:center;padding:40px 24px;display:grid;gap:8px;justify-items:center}
+body.locked #v-preencher,body.locked #v-grade,body.locked #v-resumo,body.locked nav{display:none!important}
+body:not(.locked) #gate{display:none}
+body.prof nav a[data-v=grade],body.prof nav a[data-v=resumo]{display:none}
+.gm{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.gm button{border:0;border-radius:12px;padding:4px 8px;min-height:30px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;background:var(--sky);color:inherit}
+.gm b{display:inline-block;line-height:1.3;font-size:11px!important;border-radius:12px;padding:3px 8px;background:var(--yel);color:#13213f}
+.lockNote{font-size:12px;color:var(--mute);font-weight:500}
+.cell em{display:block;font-style:normal;font-size:12px;color:var(--badI);padding:3px 4px 0;line-height:1.3}
+.prog{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1000px){.split{grid-template-columns:minmax(0,1fr) 300px}}
+.side h3{margin-bottom:6px}
+.side ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.side li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 12px;border-radius:14px;background:var(--bg)}
+</style>
+<main class="wrap">
+ <div id="banner"></div>
+ <div id="gate" class="card gate"><h2>Verificando seu acesso…</h2><p class="note">Esta plataforma é exclusiva para contas @redebatista.edu.br.</p></div>
+
+ <section id="v-preencher" hidden>
+  <div id="ident" class="card ident" hidden>
+   <h2>Identificação do professor</h2>
+   <p class="note">Primeiro acesso: confirme quem você é. Depois disso, seu nome fica vinculado à sua conta e você monta somente o seu horário.</p>
+   <form id="identForm" class="iform" novalidate>
+    <label>E-mail institucional<input id="iMail" type="email" readonly></label>
+    <label>Seu nome<select id="iNome" required></select></label>
+    <label>RA / matrícula<input id="iRa" inputmode="numeric" autocomplete="off" placeholder="Ex.: 042727" required></label>
+    <button class="btn" type="submit">Confirmar e entrar</button>
+    <p class="ierr" id="iErr" role="alert"></p>
+   </form>
+  </div>
+  <div class="split" id="work">
+   <div class="card">
+    <div class="row" id="editingRow" hidden>
+     <label style="flex:1">Editando o horário de
+      <select id="editing"></select>
+     </label>
+    </div>
+    <div class="form">
+     <label>Quem é você?<select id="quem"></select><span class="pill" id="quemInfo" hidden></span><span class="lockNote" id="quemLock" hidden>Seu nome fica fixo depois do primeiro acesso. Para trocar, fale com a coordenação.</span></label>
+     <label id="nomeWrap" hidden>Seu nome<input id="nome" autocomplete="name" placeholder="Nome completo"></label>
+     <div class="cw"><span class="lbl">Componentes que você leciona</span><div class="chips" id="comps"></div></div>
+     <label>Observações e restrições<textarea id="obs" rows="1" placeholder="Ex.: não posso às sextas à tarde"></textarea></label>
+    </div>
+    <div class="row">
+     <p class="note">Escolha a turma em cada horário em que vai dar aula. Marque “Indisponível” onde não pode estar na escola. Salva sozinho.</p>
+     <span class="pill" id="saveState">Ainda sem alterações</span>
+    </div>
+    <div id="myGrid"></div>
+   </div>
+   <aside class="card side">
+    <div id="impBox" hidden class="imp"><h3>Sua grade atual</h3><p class="note" id="impTxt"></p><button class="btn" type="button" id="impBtn">Trazer para minha grade 2027</button></div>
+    <h3>Aulas dos seus componentes</h3>
+    <p class="note">Somando todos os professores do componente. Base: matriz 2027 da Vila Mariana.</p>
+    <ul id="myProg"></ul>
+   </aside>
+  </div>
+ </section>
+
+ <style>
+ .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+ .chip{border:2px solid var(--line);background:var(--card);border-radius:22px;padding:8px 16px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+ .filters .br{flex-basis:100%;height:0}
+ .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+ .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:20px}
+ .tcard{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:20px;position:relative;overflow:hidden}
+ .tcard::before{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:160px;border-radius:46% 54% 60% 40%/50% 40% 60% 50%;background:var(--sky);z-index:0}
+ .tcard>*{position:relative}
+ .thead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+ .thead h3{font-size:22px}
+ .reg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);font-weight:600}
+ .reg input{min-height:40px;padding:6px 12px;font-size:15px;width:190px}
+ table.t{border-collapse:separate;border-spacing:4px;width:100%;min-width:500px;font-size:13px;table-layout:fixed}table.t thead th:first-child{width:100px}
+ table.t th{color:var(--mute);font-weight:600;font-size:12px;padding:2px}
+ table.t th.h{text-align:left;white-space:nowrap;color:var(--ink);font-size:12px}
+ table.t td{border-radius:12px;padding:6px 8px;height:48px;text-align:center;line-height:1.25;background:var(--bg);color:var(--mute)}
+ table.t td.s{background:var(--ok);color:var(--okI);font-weight:600}
+ table.t td small{display:block;font-weight:500;font-size:11px;opacity:.85}
+ table.t td.x{background:var(--bad);color:var(--badI);font-weight:600}
+ table.t td.l{background:light-dark(#eef1f5,#1b2840);font-weight:600;letter-spacing:.3px;height:auto;padding:4px}
+ </style>
+ <section id="v-grade" hidden>
+  <div class="row">
+   <h2>Grade das turmas</h2>
+   <button class="btn ghost" id="copyBtn" type="button">Copiar todas as grades (para colar no Excel)</button>
+  </div>
+  <p class="note" style="margin-bottom:14px">Verde: aula lançada. Vazio na Ed. Infantil e no Fund. I: aula com a professora regente. “vago” no Fund. II e no Médio: falta professor. Vermelho: conflito de turma ou de professor.</p>
+  <div class="filters" id="filters"></div>
+  <div class="cards" id="cards"></div>
+ </section>
+
+ <style>
+ table.r{border-collapse:separate;border-spacing:4px;width:100%;min-width:900px;font-size:14px}
+ table.r th{font-size:12px;color:var(--mute);font-weight:600;padding:4px;text-align:center}
+ table.r th:first-child,table.r td:first-child{text-align:left}
+ table.r td{background:var(--bg);border-radius:10px;padding:8px;text-align:center;font-weight:600}
+ table.r td.ok{background:var(--ok);color:var(--okI)}table.r td.w{background:var(--warn);color:var(--warnI)}table.r td.b{background:var(--bad);color:var(--badI)}
+ table.r td.z{color:var(--mute);font-weight:400}
+ .chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+ .chg div{background:var(--bg);border-radius:20px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+ .chg b{font-size:16px}.chg p{margin:0;font-size:14px}.chg .ok{color:var(--okI);font-weight:600}
+ .chg span{display:inline-block;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700;margin-right:6px}
+ .chg .up{background:var(--ok);color:var(--okI)}.chg .dn{background:var(--bad);color:var(--badI)}.chg .eq{background:var(--sky)}
+ h3.sg{margin:18px 0 8px;font-size:16px;color:var(--blue)}
+ .rrow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+ @media(max-width:600px){.rrow{grid-template-columns:minmax(0,1fr)}}
+ .rt{display:grid}.rt span{font-size:13px;color:var(--mute)}
+ .rcs{display:flex;flex-wrap:wrap;gap:6px}
+ .rc{border-radius:14px;padding:4px 10px;font-size:13px;background:var(--bg)}
+ .rc.ok{background:var(--ok);color:var(--okI)}.rc.w{background:var(--warn);color:var(--warnI)}.rc.b{background:var(--bad);color:var(--badI)}
+ .profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
+ .prof{background:var(--bg);border-radius:20px;padding:14px 16px;display:grid;gap:4px}
+ .prof b{font-size:16px}.prof span{font-size:13px;color:var(--mute)}
+ .prof .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+ .prof .acts button{min-height:38px;padding:6px 14px;font-size:13px}
+ </style>
+ <section id="v-resumo" hidden>
+  <div class="card" style="margin-bottom:20px">
+   <h2>Aulas lançadas por turma</h2>
+   <p class="note" style="margin:6px 0 14px">Lançadas / previstas por semana (previstas = matriz RBE 2027 da Vila Mariana). Verde: completo · amarelo: falta · vermelho: passou do previsto.</p>
+   <div id="resList"></div>
+  </div>
+  <div class="card" style="margin-bottom:20px">
+   <h2>Matriz 2027 × grade atual</h2>
+   <p class="note" style="margin:6px 0 14px">O que muda na Vila Mariana segundo o comparativo de carga horária RBE 2027. Aulas por semana.</p>
+   <div class="chg" id="chg"></div>
+  </div>
+  <div class="card">
+   <h2>Professores que já preencheram</h2>
+   <div class="profs" id="profs"></div>
+  </div>
+ </section>
+</main>
+<style>
+footer{background:var(--navy);color:#fff;padding:36px 0 44px;margin-top:20px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;right:-80px;bottom:-120px;width:340px;height:260px;border-radius:55% 45% 60% 40%/50% 60% 40% 50%;background:var(--blue);opacity:.5}
+footer .wrap{position:relative;display:grid;gap:14px}
+footer h3{color:#fff;font-size:16px}
+.team{display:flex;flex-wrap:wrap;gap:10px}
+.team div{background:rgba(255,255,255,.1);border-radius:22px 30px 26px 20px;padding:10px 18px;display:grid}
+.team b{font-size:15px}.team span{font-size:13px;color:var(--yel);font-weight:600}
+footer p{margin:0;font-size:13px;opacity:.75}
+</style>
+<footer><div class="wrap">
+ <h3>Coordenação e direção · Unidade Vila Mariana</h3>
+ <div class="team" id="team"></div>
+ <p>Acesso exclusivo para contas @redebatista.edu.br.</p>
+</div></footer>
+
+<script>
+/* Ponte com a API do Azure (substitui o armazenamento do Claude) */
+window.claude={use:(()=>{
+  let meP=null;
+  const getMe=()=>meP||(meP=fetch("/api/me",{credentials:"same-origin"}).then(async r=>{if(r.status===403){const j=await r.json().catch(()=>({}));return {blocked:true,email:j.email||""}}if(!r.ok)throw 0;return r.json()}).catch(()=>null));
+  const api=async(path,opt={})=>{const r=await fetch(path,{credentials:"same-origin",headers:{"Content-Type":"application/json"},...opt});
+    if(!r.ok){const e=new Error("erro");e.code=r.status===403?"invalid_argument":r.status===409?"conflict":"unavailable";try{e.message=(await r.json()).erro||e.message}catch{}throw e}
+    return r.status===204?null:r.json()};
+  const subs=new Set();let last=null;
+  async function poll(){
+    try{const [ps,rg]=await Promise.all([api("/api/professores"),api("/api/regentes")]);last={ps,rg};subs.forEach(f=>f(last))}catch(e){subs.forEach(f=>f(null,e))}
+  }
+  let timer=null;const start=()=>{if(!timer){poll();timer=setInterval(poll,15000)}};
+  const snapDocs=ps=>({metadata:{fromCache:false,hasPendingWrites:false},docs:ps.map(p=>({id:p.id,exists:true,data:()=>p.data})),get size(){return ps.length},empty:!ps.length});
+  const db={
+    collection(path){return {onSnapshot(next,err){const f=(d,e)=>{if(e){err&&err({code:"unavailable"});return}next(snapDocs(d.ps))};subs.add(f);start();if(last)f(last);return()=>subs.delete(f)}}},
+    doc(path){
+      if(path==="regentes/lista")return {
+        set:async b=>{await api("/api/regentes",{method:"PUT",body:JSON.stringify(b)});poll()},
+        onSnapshot(next){const f=d=>{if(d)next({exists:!!d.rg,data:()=>d.rg||{},metadata:{fromCache:false}})};subs.add(f);start();if(last)f(last);return()=>subs.delete(f)}};
+      const id=encodeURIComponent(path.split("/")[1]);
+      return {set:async b=>{await api("/api/professores/"+id,{method:"PUT",body:JSON.stringify(b)});poll()},
+              delete:async()=>{await api("/api/professores/"+id,{method:"DELETE"});poll()}};
+    }};
+  const user={
+    me:async()=>{const m=await getMe();return {id:m&&!m.blocked?m.id:null,email:m?m.email:null,name:m&&m.name||"",canEdit:!!(m&&m.coord),isOwner:false,avatarUrl:"",color:"#0066b3"}},
+    id:async()=>{const m=await getMe();return m&&!m.blocked?m.id:null},
+    canEdit:async()=>{const m=await getMe();return !!(m&&m.coord)},
+    can:async()=>true,
+    profiles:async ids=>Object.fromEntries([].concat(ids).map(i=>[i,{id:i,name:"",guest:false}]))};
+  return async n=>{const m=await getMe();if(!m)return null;if(n==="user")return user;if(n==="db")return m.blocked?null:db;return null};
+})()};
+</script>
+<script>
+{
+const DAYS=[["seg","Segunda"],["ter","Terça"],["qua","Quarta"],["qui","Quinta"],["sex","Sexta"]];
+const DN=Object.fromEntries(DAYS);
+// horários (minutos desde 0h)
+const SLOT={
+ M1:{h:"07h10 – 08h",s:430,e:480},M2:{h:"08h – 08h50",s:480,e:530},
+ M3F:{h:"08h50 – 09h40",s:530,e:580,n:"Fund. I, Fund. II e Médio"},M3I:{h:"09h10 – 10h",s:550,e:600,n:"só Ed. Infantil"},
+ MH:{h:"09h40 – 10h30",s:580,e:630,n:"só Ensino Médio"},M4:{h:"10h – 10h50",s:600,e:650,n:"Ed. Infantil, Fund. I e II"},
+ M5:{h:"10h50 – 11h40",s:650,e:700},M6:{h:"11h40 – 12h30",s:700,e:750,n:"Fund. II e Médio"},M7:{h:"12h30 – 13h20",s:750,e:800,n:"Fund. II e Médio"},
+ T1:{h:"13h30 – 14h20",s:810,e:860},T2:{h:"14h20 – 15h10",s:860,e:910},TE:{h:"14h40 – 15h30",s:880,e:930,n:"só Ensino Médio"},
+ T3:{h:"15h30 – 16h20",s:930,e:980},T4:{h:"16h20 – 17h10",s:980,e:1030},T5:{h:"17h10 – 18h",s:1030,e:1080}};
+const MY={M:["M1","M2","M3F","M3I","MH","M4","M5","M6","M7"],T:["T1","T2","TE","T3","T4","T5"]};
+// linhas da grade de cada tipo de turma (L = intervalo)
+const ROWS={
+ IM:["M1","M2","L:Lanche 08h50 – 09h10","M3I","M4","M5"],
+ FM:["M1","M2","M3F","L:Lanche 09h40 – 10h","M4","M5"],
+ F2:["M1","M2","M3F","L:Intervalo 09h40 – 10h","M4","M5","M6","M7"],
+ EM:["M1","M2","M3F","MH","L:Intervalo 10h30 – 10h50","M5","M6","M7","TE"],
+ T:["T1","T2","L:Lanche 15h10 – 15h30","T3","T4","T5"]};
+const COMP=["Inglês","Educação Física","Música","Arte","Ensino Religioso","Robótica","Socioemocional",
+ "Português","Matemática","Matemática / Ed. Financeira","Ciências","Geografia","História","Redação",
+ "Biologia","Física","Química","Literatura","Filosofia","Sociologia","Projeto de Vida","Atualidades",
+ "Aprof. Ciências da Natureza","Matemática Fundamental","Eletiva / Itinerário"];
+const AB={"Inglês":"Inglês","Educação Física":"Ed. Física","Música":"Música","Arte":"Arte","Ensino Religioso":"Ens. Religioso","Robótica":"Robótica","Socioemocional":"Socioemoc.","Português":"Português","Matemática":"Matemática","Matemática / Ed. Financeira":"Mat./Ed. Fin.","Ciências":"Ciências","Geografia":"Geografia","História":"História","Redação":"Redação","Biologia":"Biologia","Física":"Física","Química":"Química","Literatura":"Literatura","Filosofia":"Filosofia","Sociologia":"Sociologia","Projeto de Vida":"Proj. Vida","Atualidades":"Atualidades","Aprof. Ciências da Natureza":"Aprof. CN","Matemática Fundamental":"Mat. Fund.","Eletiva / Itinerário":"Eletiva"};
+// previstas – matriz RBE 2027, unidade Vila Mariana (EI e Fund. I: só a parte com especialista)
+const EIp={"Inglês":5,"Educação Física":1,"Música":1,"Arte":1,"Ensino Religioso":1,"Socioemocional":1};
+const F1p={"Inglês":5,"Educação Física":2,"Arte":1,"Ensino Religioso":1,"Robótica":1,"Socioemocional":1};
+const F67={"Arte":1,"Ciências":3,"Educação Física":2,"Ensino Religioso":1,"Geografia":2,"História":2,"Inglês":5,"Português":4,"Matemática":5,"Redação":1,"Robótica":1,"Socioemocional":1};
+const F8={"Arte":1,"Ciências":3,"Educação Física":2,"Ensino Religioso":1,"Geografia":2,"História":2,"Inglês":5,"Português":5,"Matemática":4,"Matemática / Ed. Financeira":1,"Redação":1,"Socioemocional":1};
+const F9={"Arte":1,"Biologia":2,"Física":2,"Química":2,"Educação Física":2,"Ensino Religioso":1,"Geografia":2,"História":2,"Inglês":5,"Português":4,"Matemática":3,"Matemática / Ed. Financeira":1,"Redação":1,"Socioemocional":1};
+const E12={"Educação Física":1,"Inglês":1,"Português":2,"Arte":1,"Literatura":2,"Matemática":4,"Biologia":4,"Física":3,"Química":3,"Filosofia":1,"Geografia":2,"História":2,"Sociologia":1,"Projeto de Vida":1,"Redação":2,"Atualidades":1,"Aprof. Ciências da Natureza":2,"Matemática Fundamental":1,"Eletiva / Itinerário":1};
+const E3={"Matemática":5,"Português":3,"Literatura":1,"Educação Física":1,"Biologia":4,"Física":4,"Química":4,"Filosofia":1,"Geografia":4,"História":4,"Sociologia":1,"Projeto de Vida":1,"Redação":2,"Eletiva / Itinerário":1};
+const TUR=[
+ {n:"1º Período A",t:"M",g:"IM",seg:"Educação Infantil",p:EIp},{n:"2º Período A",t:"M",g:"IM",seg:"Educação Infantil",p:EIp},
+ {n:"2º Ano A",t:"M",g:"FM",seg:"Fundamental I",p:F1p},{n:"3º Ano A",t:"M",g:"FM",seg:"Fundamental I",p:F1p},{n:"4º Ano A",t:"M",g:"FM",seg:"Fundamental I",p:F1p},{n:"5º Ano A",t:"M",g:"FM",seg:"Fundamental I",p:F1p},
+ {n:"6º Ano A",t:"M",g:"F2",seg:"Fundamental II",p:F67},{n:"7º Ano A",t:"M",g:"F2",seg:"Fundamental II",p:F67},{n:"8º Ano A",t:"M",g:"F2",seg:"Fundamental II",p:F8},{n:"9º Ano A",t:"M",g:"F2",seg:"Fundamental II",p:F9},
+ {n:"1ª Série EM",t:"M",g:"EM",seg:"Ensino Médio",p:E12},{n:"2ª Série EM",t:"M",g:"EM",seg:"Ensino Médio",p:E12},{n:"3ª Série EM",t:"M",g:"EM",seg:"Ensino Médio",p:E3},
+ {n:"Maternal 1 e 2",t:"T",g:"T",seg:"Educação Infantil",p:{"Educação Física":1,"Música":1,"Ensino Religioso":1,"Socioemocional":1}},
+ {n:"Maternal 3",t:"T",g:"T",seg:"Educação Infantil",p:EIp},{n:"1º Período B",t:"T",g:"T",seg:"Educação Infantil",p:EIp},{n:"2º Período B",t:"T",g:"T",seg:"Educação Infantil",p:EIp},
+ {n:"1º Ano B",t:"T",g:"T",seg:"Fundamental I",p:{...F1p,"Música":1}},{n:"2º Ano B",t:"T",g:"T",seg:"Fundamental I",p:F1p},{n:"3º Ano B",t:"T",g:"T",seg:"Fundamental I",p:F1p},{n:"4º Ano B",t:"T",g:"T",seg:"Fundamental I",p:F1p},{n:"5º Ano B",t:"T",g:"T",seg:"Fundamental I",p:F1p}];
+const SH=n=>n.replace(" Ano ","º ").replace("ºº","º").replace(" Série EM"," EM").replace(" Período "," Per. ").replace("Maternal ","Mat. ");
+const AS={"Inglês":"Ing.","Educação Física":"Ed. Fís.","Música":"Mús.","Arte":"Arte","Ensino Religioso":"E. Rel.","Robótica":"Rob.","Socioemocional":"Socio.","Português":"Port.","Matemática":"Mat.","Matemática / Ed. Financeira":"Mat/EdFin","Ciências":"Ciên.","Geografia":"Geo.","História":"Hist.","Redação":"Red.","Biologia":"Bio.","Física":"Fís.","Química":"Quím.","Literatura":"Lit.","Filosofia":"Filo.","Sociologia":"Socio.","Projeto de Vida":"PV","Atualidades":"Atual.","Aprof. Ciências da Natureza":"Aprof. CN","Matemática Fundamental":"Mat. Fund.","Eletiva / Itinerário":"Eletiva"};
+const TB=Object.fromEntries(TUR.map(t=>[t.n,t]));
+const NA="Indisponível";
+const EQUIPE=[{n:"Andrea Silva",r:"Direção"},{n:"Ana Flávia Silva",r:"Coordenação"},{n:"Anne Mattos",r:"Coordenação"},{n:"Breno Natal",r:"Coordenação"}];
+const FIX=[{"c": "042718", "d": "seg", "k": "M1", "t": "6º Ano A", "m": "Ensino Religioso"}, {"c": "046160", "d": "ter", "k": "M1", "t": "6º Ano A", "m": "Redação"}, {"c": "043265", "d": "qua", "k": "M1", "t": "6º Ano A", "m": "Matemática"}, {"c": "042911", "d": "qui", "k": "M1", "t": "6º Ano A", "m": "Arte"}, {"c": "042727", "d": "sex", "k": "M1", "t": "6º Ano A", "m": "Educação Física"}, {"c": "047168", "d": "seg", "k": "M2", "t": "6º Ano A", "m": "História"}, {"c": "042727", "d": "ter", "k": "M2", "t": "6º Ano A", "m": "Educação Física"}, {"c": "046160", "d": "qua", "k": "M2", "t": "6º Ano A", "m": "Português"}, {"c": "043265", "d": "qui", "k": "M2", "t": "6º Ano A", "m": "Matemática"}, {"c": "047168", "d": "sex", "k": "M2", "t": "6º Ano A", "m": "História"}, {"c": "047162", "d": "seg", "k": "M3F", "t": "6º Ano A", "m": "Geografia"}, {"c": "045060", "d": "ter", "k": "M3F", "t": "6º Ano A", "m": "Inglês"}, {"c": "042745", "d": "qua", "k": "M3F", "t": "6º Ano A", "m": "Ciências"}, {"c": "045060", "d": "qui", "k": "M3F", "t": "6º Ano A", "m": "Inglês"}, {"c": "045060", "d": "sex", "k": "M3F", "t": "6º Ano A", "m": "Inglês"}, {"c": "047162", "d": "seg", "k": "M4", "t": "6º Ano A", "m": "Geografia"}, {"c": "046160", "d": "ter", "k": "M4", "t": "6º Ano A", "m": "Português"}, {"c": "042745", "d": "qua", "k": "M4", "t": "6º Ano A", "m": "Ciências"}, {"c": "046160", "d": "qui", "k": "M4", "t": "6º Ano A", "m": "Português"}, {"c": "043265", "d": "sex", "k": "M4", "t": "6º Ano A", "m": "Robótica"}, {"c": "042745", "d": "seg", "k": "M5", "t": "6º Ano A", "m": "Ciências"}, {"c": "046160", "d": "ter", "k": "M5", "t": "6º Ano A", "m": "Português"}, {"c": "043265", "d": "qua", "k": "M5", "t": "6º Ano A", "m": "Matemática"}, {"c": "043265", "d": "sex", "k": "M5", "t": "6º Ano A", "m": "Matemática"}, {"c": "045060", "d": "seg", "k": "M6", "t": "6º Ano A", "m": "Inglês"}, {"c": "043265", "d": "ter", "k": "M6", "t": "6º Ano A", "m": "Matemática"}, {"c": "045060", "d": "qua", "k": "M6", "t": "6º Ano A", "m": "Inglês"}, {"c": "042718", "d": "sex", "k": "M6", "t": "6º Ano A", "m": "Socioemocional"}, {"c": "047168", "d": "seg", "k": "M1", "t": "7º Ano A", "m": "História"}, {"c": "042745", "d": "ter", "k": "M1", "t": "7º Ano A", "m": "Ciências"}, {"c": "046160", "d": "qua", "k": "M1", "t": "7º Ano A", "m": "Português"}, {"c": "046160", "d": "qui", "k": "M1", "t": "7º Ano A", "m": "Português"}, {"c": "047168", "d": "sex", "k": "M1", "t": "7º Ano A", "m": "História"}, {"c": "045060", "d": "seg", "k": "M2", "t": "7º Ano A", "m": "Inglês"}, {"c": "042718", "d": "ter", "k": "M2", "t": "7º Ano A", "m": "Ensino Religioso"}, {"c": "043265", "d": "qua", "k": "M2", "t": "7º Ano A", "m": "Matemática"}, {"c": "046160", "d": "qui", "k": "M2", "t": "7º Ano A", "m": "Português"}, {"c": "045060", "d": "sex", "k": "M2", "t": "7º Ano A", "m": "Inglês"}, {"c": "042718", "d": "seg", "k": "M3F", "t": "7º Ano A", "m": "Socioemocional"}, {"c": "046160", "d": "ter", "k": "M3F", "t": "7º Ano A", "m": "Redação"}, {"c": "043265", "d": "qua", "k": "M3F", "t": "7º Ano A", "m": "Matemática"}, {"c": "042911", "d": "qui", "k": "M3F", "t": "7º Ano A", "m": "Arte"}, {"c": "043265", "d": "sex", "k": "M3F", "t": "7º Ano A", "m": "Matemática"}, {"c": "042745", "d": "seg", "k": "M4", "t": "7º Ano A", "m": "Ciências"}, {"c": "045060", "d": "ter", "k": "M4", "t": "7º Ano A", "m": "Inglês"}, {"c": "043265", "d": "qua", "k": "M4", "t": "7º Ano A", "m": "Robótica"}, {"c": "045060", "d": "qui", "k": "M4", "t": "7º Ano A", "m": "Inglês"}, {"c": "042727", "d": "sex", "k": "M4", "t": "7º Ano A", "m": "Educação Física"}, {"c": "047162", "d": "seg", "k": "M5", "t": "7º Ano A", "m": "Geografia"}, {"c": "043265", "d": "ter", "k": "M5", "t": "7º Ano A", "m": "Matemática"}, {"c": "045060", "d": "qua", "k": "M5", "t": "7º Ano A", "m": "Inglês"}, {"c": "043265", "d": "qui", "k": "M5", "t": "7º Ano A", "m": "Matemática"}, {"c": "047162", "d": "seg", "k": "M6", "t": "7º Ano A", "m": "Geografia"}, {"c": "046160", "d": "ter", "k": "M6", "t": "7º Ano A", "m": "Português"}, {"c": "042745", "d": "qua", "k": "M6", "t": "7º Ano A", "m": "Ciências"}, {"c": "042727", "d": "qui", "k": "M6", "t": "7º Ano A", "m": "Educação Física"}, {"c": "047162", "d": "seg", "k": "M1", "t": "8º Ano A", "m": "Geografia"}, {"c": "042718", "d": "ter", "k": "M1", "t": "8º Ano A", "m": "Socioemocional"}, {"c": "042755", "d": "qua", "k": "M1", "t": "8º Ano A", "m": "Ciências"}, {"c": "042718", "d": "qui", "k": "M1", "t": "8º Ano A", "m": "Ensino Religioso"}, {"c": "045524", "d": "sex", "k": "M1", "t": "8º Ano A", "m": "Português"}, {"c": "047162", "d": "seg", "k": "M2", "t": "8º Ano A", "m": "Geografia"}, {"c": "046160", "d": "ter", "k": "M2", "t": "8º Ano A", "m": "Redação"}, {"c": "042755", "d": "qua", "k": "M2", "t": "8º Ano A", "m": "Ciências"}, {"c": "042755", "d": "qui", "k": "M2", "t": "8º Ano A", "m": "Ciências"}, {"c": "043265", "d": "sex", "k": "M2", "t": "8º Ano A", "m": "Matemática / Ed. Financeira"}, {"c": "045524", "d": "seg", "k": "M3F", "t": "8º Ano A", "m": "Português"}, {"c": "043265", "d": "ter", "k": "M3F", "t": "8º Ano A", "m": "Matemática"}, {"c": "045060", "d": "qua", "k": "M3F", "t": "8º Ano A", "m": "Inglês"}, {"c": "043265", "d": "qui", "k": "M3F", "t": "8º Ano A", "m": "Matemática"}, {"c": "047168", "d": "sex", "k": "M3F", "t": "8º Ano A", "m": "História"}, {"c": "045060", "d": "seg", "k": "M4", "t": "8º Ano A", "m": "Inglês"}, {"c": "043265", "d": "ter", "k": "M4", "t": "8º Ano A", "m": "Matemática"}, {"c": "045524", "d": "qua", "k": "M4", "t": "8º Ano A", "m": "Português"}, {"c": "043265", "d": "qui", "k": "M4", "t": "8º Ano A", "m": "Matemática"}, {"c": "047168", "d": "sex", "k": "M4", "t": "8º Ano A", "m": "História"}, {"c": "045060", "d": "ter", "k": "M5", "t": "8º Ano A", "m": "Inglês"}, {"c": "045524", "d": "qua", "k": "M5", "t": "8º Ano A", "m": "Português"}, {"c": "042911", "d": "qui", "k": "M5", "t": "8º Ano A", "m": "Arte"}, {"c": "042727", "d": "sex", "k": "M5", "t": "8º Ano A", "m": "Educação Física"}, {"c": "042727", "d": "ter", "k": "M6", "t": "8º Ano A", "m": "Educação Física"}, {"c": "043265", "d": "qua", "k": "M6", "t": "8º Ano A", "m": "Matemática"}, {"c": "045060", "d": "qui", "k": "M6", "t": "8º Ano A", "m": "Inglês"}, {"c": "045060", "d": "sex", "k": "M6", "t": "8º Ano A", "m": "Inglês"}, {"c": "042727", "d": "seg", "k": "M1", "t": "9º Ano A", "m": "Educação Física"}, {"c": "043265", "d": "ter", "k": "M1", "t": "9º Ano A", "m": "Matemática"}, {"c": "042745", "d": "qua", "k": "M1", "t": "9º Ano A", "m": "Química"}, {"c": "043265", "d": "qui", "k": "M1", "t": "9º Ano A", "m": "Matemática"}, {"c": "043265", "d": "sex", "k": "M1", "t": "9º Ano A", "m": "Matemática"}, {"c": "042718", "d": "seg", "k": "M2", "t": "9º Ano A", "m": "Socioemocional"}, {"c": "043265", "d": "ter", "k": "M2", "t": "9º Ano A", "m": "Matemática"}, {"c": "045743", "d": "qua", "k": "M2", "t": "9º Ano A", "m": "Física"}, {"c": "042718", "d": "qui", "k": "M2", "t": "9º Ano A", "m": "Ensino Religioso"}, {"c": "042727", "d": "sex", "k": "M2", "t": "9º Ano A", "m": "Educação Física"}, {"c": "045060", "d": "seg", "k": "M3F", "t": "9º Ano A", "m": "Inglês"}, {"c": "042755", "d": "ter", "k": "M3F", "t": "9º Ano A", "m": "Biologia"}, {"c": "045743", "d": "qua", "k": "M3F", "t": "9º Ano A", "m": "Física"}, {"c": "046160", "d": "qui", "k": "M3F", "t": "9º Ano A", "m": "Redação"}, {"c": "046100", "d": "sex", "k": "M3F", "t": "9º Ano A", "m": "Geografia"}, {"c": "045524", "d": "seg", "k": "M4", "t": "9º Ano A", "m": "Português"}, {"c": "042755", "d": "ter", "k": "M4", "t": "9º Ano A", "m": "Biologia"}, {"c": "045060", "d": "qua", "k": "M4", "t": "9º Ano A", "m": "Inglês"}, {"c": "045524", "d": "qui", "k": "M4", "t": "9º Ano A", "m": "Português"}, {"c": "045060", "d": "sex", "k": "M4", "t": "9º Ano A", "m": "Inglês"}, {"c": "045524", "d": "seg", "k": "M5", "t": "9º Ano A", "m": "Português"}, {"c": "042745", "d": "ter", "k": "M5", "t": "9º Ano A", "m": "Química"}, {"c": "045524", "d": "qui", "k": "M5", "t": "9º Ano A", "m": "Português"}, {"c": "047168", "d": "sex", "k": "M5", "t": "9º Ano A", "m": "História"}, {"c": "046100", "d": "seg", "k": "M6", "t": "9º Ano A", "m": "Geografia"}, {"c": "045060", "d": "ter", "k": "M6", "t": "9º Ano A", "m": "Inglês"}, {"c": "042911", "d": "qui", "k": "M6", "t": "9º Ano A", "m": "Arte"}, {"c": "047168", "d": "sex", "k": "M6", "t": "9º Ano A", "m": "História"}, {"c": "045060", "d": "qui", "k": "M7", "t": "9º Ano A", "m": "Inglês"}, {"c": "045524", "d": "seg", "k": "M1", "t": "1ª Série EM", "m": "Literatura"}, {"c": "047545", "d": "ter", "k": "M1", "t": "1ª Série EM", "m": "Matemática"}, {"c": "045743", "d": "qua", "k": "M1", "t": "1ª Série EM", "m": "Física"}, {"c": "042755", "d": "qui", "k": "M1", "t": "1ª Série EM", "m": "Biologia"}, {"c": "047238", "d": "sex", "k": "M1", "t": "1ª Série EM", "m": "Inglês"}, {"c": "042745", "d": "seg", "k": "M2", "t": "1ª Série EM", "m": "Química"}, {"c": "042755", "d": "ter", "k": "M2", "t": "1ª Série EM", "m": "Biologia"}, {"c": "043266", "d": "qua", "k": "M2", "t": "1ª Série EM", "m": "Sociologia"}, {"c": "042911", "d": "qui", "k": "M2", "t": "1ª Série EM", "m": "Arte"}, {"c": "046100", "d": "sex", "k": "M2", "t": "1ª Série EM", "m": "Geografia"}, {"c": "042745", "d": "seg", "k": "M3F", "t": "1ª Série EM", "m": "Química"}, {"c": "047545", "d": "ter", "k": "M3F", "t": "1ª Série EM", "m": "Matemática Fundamental"}, {"c": "047545", "d": "qua", "k": "M3F", "t": "1ª Série EM", "m": "Matemática"}, {"c": "045524", "d": "qui", "k": "M3F", "t": "1ª Série EM", "m": "Literatura"}, {"c": "045524", "d": "sex", "k": "M3F", "t": "1ª Série EM", "m": "Português"}, {"c": "042718", "d": "seg", "k": "MH", "t": "1ª Série EM", "m": "História"}, {"c": "042745", "d": "ter", "k": "MH", "t": "1ª Série EM", "m": "Aprof. Ciências da Natureza"}, {"c": "045743", "d": "qua", "k": "MH", "t": "1ª Série EM", "m": "Aprof. Ciências da Natureza"}, {"c": "047545", "d": "qui", "k": "MH", "t": "1ª Série EM", "m": "Matemática"}, {"c": "042718", "d": "sex", "k": "MH", "t": "1ª Série EM", "m": "História"}, {"c": "045743", "d": "seg", "k": "M5", "t": "1ª Série EM", "m": "Física"}, {"c": "042755", "d": "ter", "k": "M5", "t": "1ª Série EM", "m": "Biologia"}, {"c": "043266", "d": "qua", "k": "M5", "t": "1ª Série EM", "m": "Filosofia"}, {"c": "046160", "d": "qui", "k": "M5", "t": "1ª Série EM", "m": "Redação"}, {"c": "042718", "d": "sex", "k": "M5", "t": "1ª Série EM", "m": "Projeto de Vida"}, {"c": "045743", "d": "seg", "k": "M6", "t": "1ª Série EM", "m": "Física"}, {"c": "042755", "d": "ter", "k": "M6", "t": "1ª Série EM", "m": "Biologia"}, {"c": "045524", "d": "qua", "k": "M6", "t": "1ª Série EM", "m": "Português"}, {"c": "046160", "d": "qui", "k": "M6", "t": "1ª Série EM", "m": "Redação"}, {"c": "043265", "d": "sex", "k": "M6", "t": "1ª Série EM", "m": "Matemática / Ed. Financeira"}, {"c": "046100", "d": "seg", "k": "M7", "t": "1ª Série EM", "m": "Geografia"}, {"c": "047545", "d": "ter", "k": "M7", "t": "1ª Série EM", "m": "Matemática"}, {"c": "042745", "d": "qua", "k": "M7", "t": "1ª Série EM", "m": "Química"}, {"c": "042727", "d": "qui", "k": "M7", "t": "1ª Série EM", "m": "Educação Física"}, {"c": "042718", "d": "sex", "k": "M7", "t": "1ª Série EM", "m": "Atualidades"}, {"c": "042745", "d": "ter", "k": "TE", "t": "1ª Série EM", "m": "Eletiva / Itinerário"}, {"c": "042745", "d": "seg", "k": "M1", "t": "2ª Série EM", "m": "Química"}, {"c": "042755", "d": "ter", "k": "M1", "t": "2ª Série EM", "m": "Biologia"}, {"c": "047545", "d": "qua", "k": "M1", "t": "2ª Série EM", "m": "Matemática"}, {"c": "047238", "d": "qui", "k": "M1", "t": "2ª Série EM", "m": "Inglês"}, {"c": "042718", "d": "sex", "k": "M1", "t": "2ª Série EM", "m": "Projeto de Vida"}, {"c": "046160", "d": "seg", "k": "M2", "t": "2ª Série EM", "m": "Redação"}, {"c": "047545", "d": "ter", "k": "M2", "t": "2ª Série EM", "m": "Matemática Fundamental"}, {"c": "042745", "d": "qua", "k": "M2", "t": "2ª Série EM", "m": "Eletiva / Itinerário"}, {"c": "047545", "d": "qui", "k": "M2", "t": "2ª Série EM", "m": "Matemática"}, {"c": "046160", "d": "sex", "k": "M2", "t": "2ª Série EM", "m": "Redação"}, {"c": "045743", "d": "seg", "k": "M3F", "t": "2ª Série EM", "m": "Física"}, {"c": "042718", "d": "ter", "k": "M3F", "t": "2ª Série EM", "m": "História"}, {"c": "042755", "d": "qua", "k": "M3F", "t": "2ª Série EM", "m": "Eletiva / Itinerário"}, {"c": "042755", "d": "qui", "k": "M3F", "t": "2ª Série EM", "m": "Biologia"}, {"c": "042727", "d": "sex", "k": "M3F", "t": "2ª Série EM", "m": "Educação Física"}, {"c": "045743", "d": "seg", "k": "MH", "t": "2ª Série EM", "m": "Física"}, {"c": "042718", "d": "ter", "k": "MH", "t": "2ª Série EM", "m": "Atualidades"}, {"c": "043266", "d": "qua", "k": "MH", "t": "2ª Série EM", "m": "Sociologia"}, {"c": "042911", "d": "qui", "k": "MH", "t": "2ª Série EM", "m": "Arte"}, {"c": "046100", "d": "sex", "k": "MH", "t": "2ª Série EM", "m": "Geografia"}, {"c": "046100", "d": "seg", "k": "M5", "t": "2ª Série EM", "m": "Geografia"}, {"c": "047545", "d": "ter", "k": "M5", "t": "2ª Série EM", "m": "Matemática"}, {"c": "042745", "d": "qua", "k": "M5", "t": "2ª Série EM", "m": "Aprof. Ciências da Natureza"}, {"c": "047545", "d": "qui", "k": "M5", "t": "2ª Série EM", "m": "Matemática"}, {"c": "045524", "d": "sex", "k": "M5", "t": "2ª Série EM", "m": "Literatura"}, {"c": "045524", "d": "seg", "k": "M6", "t": "2ª Série EM", "m": "Português"}, {"c": "042745", "d": "ter", "k": "M6", "t": "2ª Série EM", "m": "Química"}, {"c": "043266", "d": "qua", "k": "M6", "t": "2ª Série EM", "m": "Filosofia"}, {"c": "042755", "d": "qui", "k": "M6", "t": "2ª Série EM", "m": "Biologia"}, {"c": "045524", "d": "sex", "k": "M6", "t": "2ª Série EM", "m": "Literatura"}, {"c": "045524", "d": "seg", "k": "M7", "t": "2ª Série EM", "m": "Português"}, {"c": "042745", "d": "ter", "k": "M7", "t": "2ª Série EM", "m": "Química"}, {"c": "045743", "d": "qua", "k": "M7", "t": "2ª Série EM", "m": "Aprof. Ciências da Natureza"}, {"c": "042755", "d": "qui", "k": "M7", "t": "2ª Série EM", "m": "Biologia"}, {"c": "042718", "d": "sex", "k": "M7", "t": "2ª Série EM", "m": "História"}, {"c": "045743", "d": "seg", "k": "M1", "t": "3ª Série EM", "m": "Física"}, {"c": "047238", "d": "ter", "k": "M1", "t": "3ª Série EM", "m": "Eletiva / Itinerário"}, {"c": "043266", "d": "qua", "k": "M1", "t": "3ª Série EM", "m": "Filosofia"}, {"c": "047545", "d": "qui", "k": "M1", "t": "3ª Série EM", "m": "Matemática"}, {"c": "042794", "d": "sex", "k": "M1", "t": "3ª Série EM", "m": "Projeto de Vida"}, {"c": "045743", "d": "seg", "k": "M2", "t": "3ª Série EM", "m": "Física"}, {"c": "042745", "d": "ter", "k": "M2", "t": "3ª Série EM", "m": "Química"}, {"c": "047545", "d": "qua", "k": "M2", "t": "3ª Série EM", "m": "Matemática"}, {"c": "045524", "d": "qui", "k": "M2", "t": "3ª Série EM", "m": "Redação"}, {"c": "042718", "d": "sex", "k": "M2", "t": "3ª Série EM", "m": "História"}, {"c": "046100", "d": "seg", "k": "M3F", "t": "3ª Série EM", "m": "Geografia"}, {"c": "042745", "d": "ter", "k": "M3F", "t": "3ª Série EM", "m": "Química"}, {"c": "043266", "d": "qua", "k": "M3F", "t": "3ª Série EM", "m": "Sociologia"}, {"c": "047545", "d": "qui", "k": "M3F", "t": "3ª Série EM", "m": "Matemática"}, {"c": "042718", "d": "sex", "k": "M3F", "t": "3ª Série EM", "m": "História"}, {"c": "046100", "d": "seg", "k": "MH", "t": "3ª Série EM", "m": "Geografia"}, {"c": "047545", "d": "ter", "k": "MH", "t": "3ª Série EM", "m": "Matemática"}, {"c": "042755", "d": "qua", "k": "MH", "t": "3ª Série EM", "m": "Biologia"}, {"c": "042755", "d": "qui", "k": "MH", "t": "3ª Série EM", "m": "Biologia"}, {"c": "045524", "d": "sex", "k": "MH", "t": "3ª Série EM", "m": "Português"}, {"c": "042718", "d": "seg", "k": "M5", "t": "3ª Série EM", "m": "História"}, {"c": "042718", "d": "ter", "k": "M5", "t": "3ª Série EM", "m": "História"}, {"c": "045743", "d": "qua", "k": "M5", "t": "3ª Série EM", "m": "Física"}, {"c": "042755", "d": "qui", "k": "M5", "t": "3ª Série EM", "m": "Biologia"}, {"c": "046100", "d": "sex", "k": "M5", "t": "3ª Série EM", "m": "Geografia"}, {"c": "042745", "d": "seg", "k": "M6", "t": "3ª Série EM", "m": "Química"}, {"c": "047545", "d": "ter", "k": "M6", "t": "3ª Série EM", "m": "Matemática"}, {"c": "045743", "d": "qua", "k": "M6", "t": "3ª Série EM", "m": "Física"}, {"c": "045524", "d": "qui", "k": "M6", "t": "3ª Série EM", "m": "Português"}, {"c": "046100", "d": "sex", "k": "M6", "t": "3ª Série EM", "m": "Geografia"}, {"c": "042745", "d": "seg", "k": "M7", "t": "3ª Série EM", "m": "Química"}, {"c": "042755", "d": "ter", "k": "M7", "t": "3ª Série EM", "m": "Biologia"}, {"c": "045524", "d": "qua", "k": "M7", "t": "3ª Série EM", "m": "Redação"}, {"c": "045524", "d": "qui", "k": "M7", "t": "3ª Série EM", "m": "Português"}, {"c": "045524", "d": "sex", "k": "M7", "t": "3ª Série EM", "m": "Literatura"}, {"c": "042727", "d": "ter", "k": "TE", "t": "3ª Série EM", "m": "Educação Física"}];
+const PROFS=[{"c": "042794", "n": "Adarlei Martins", "f": "Professor de Socioemocional", "k": "Socioemocional"}, {"c": "042718", "n": "Alexandre Leite Marques Brandao", "f": "Professor de Historia", "k": ""}, {"c": "047149", "n": "Aline Timoteo Ramos", "f": "Professor Educacao Fisica Fund", "k": "Educação Física"}, {"c": "042838", "n": "Andrea Fagundes Meschini", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "047166", "n": "Andrea Hirsch Ribeiro", "f": "Professor Educação Artistica", "k": "Artes"}, {"c": "047057", "n": "Andressa Medeiros Marinoni Prado", "f": "Professor de Música", "k": "Música"}, {"c": "045041", "n": "Beatriz Fonseca da Silva Santos", "f": "Professor Educação Infantil I", "k": ""}, {"c": "042727", "n": "Carlos da Silva Dunck", "f": "Professor Educacao Fisica Fund", "k": "Educação Física"}, {"c": "042729", "n": "Claudia Roncatto", "f": "Professor de Ingles", "k": "Inglês"}, {"c": "043683", "n": "Daiene Aguiar de Morais", "f": "Professor de Dança", "k": ""}, {"c": "045060", "n": "Danielle Ramos Costa Padilha", "f": "Professor de Inglês", "k": "Inglês"}, {"c": "047169", "n": "Danielly Massumi Kuba Fonseca", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "043684", "n": "Diego Rafael Lemos Sales", "f": "Professor de Curso Livre", "k": ""}, {"c": "047168", "n": "Flávio Antônio de Souza", "f": "Professor de Historia", "k": ""}, {"c": "047317", "n": "Gerusa Marques Ferreira Alves", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "047753", "n": "Isabelle Xisto Pereira", "f": "Professor de Ingles", "k": "Inglês"}, {"c": "044822", "n": "Jean Carla da Silva Rodrigues", "f": "Professor Educação Infantil I", "k": ""}, {"c": "046160", "n": "Jessica Cristina Borba de Moura Mendes", "f": "Professor Portugues", "k": ""}, {"c": "044749", "n": "Juliana Pereira Alves de Souza", "f": "Professor Educação Infantil I", "k": ""}, {"c": "042911", "n": "Karina Hripsime Kenchian", "f": "Professor Educação Artistica", "k": "Artes"}, {"c": "047167", "n": "Larissa Moraes Martorelli", "f": "Professor Educação Infantil I", "k": ""}, {"c": "046835", "n": "Leila Aparecida da Ressurreição dos Santos", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "043265", "n": "Leila da Silva Marinho", "f": "Professor Matematica Ens Fund", "k": ""}, {"c": "042745", "n": "Lidiane Cunha Freitas", "f": "Professor de Quimica", "k": ""}, {"c": "042747", "n": "Luciana de Souza Oliveira Pinto", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "044235", "n": "Maria Eliane Rocha de Oliveira", "f": "Professor Educação Infantil I", "k": ""}, {"c": "047545", "n": "Maycon Pires Guimaraes", "f": "Professor Matematica Ens Med", "k": ""}, {"c": "045743", "n": "Paulo Cesar Saraiva dos Santos", "f": "Professor de Fisica", "k": ""}, {"c": "047162", "n": "Rafael Capistrano Garcia", "f": "Professor Geografia Ens Fund", "k": ""}, {"c": "042748", "n": "Raquel Soares Costa", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "042716", "n": "Raquel Vitorino Marques", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "043266", "n": "Regis Almeida Claro da Silva", "f": "Professor de Filosofia Ens Med", "k": ""}, {"c": "047170", "n": "Renato Pereira Campos", "f": "Professor de Robotica", "k": "Robótica"}, {"c": "045524", "n": "Rodrigo Hirsch Ribeiro", "f": "Professor Portugues", "k": ""}, {"c": "047155", "n": "Tatiane Aparecida Moreira Santos", "f": "Professor Ensino Fundamental I", "k": ""}, {"c": "047238", "n": "Tatiane Lobo da Silva", "f": "Professor de Inglês", "k": "Inglês"}, {"c": "046100", "n": "Vania Lera Barbosa Leao", "f": "Professor Geografia Ens Fund", "k": ""}, {"c": "042755", "n": "Wendy Modesto da Silva Cusato", "f": "Prof.ciencias Ens.fundame", "k": ""}];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ov=(a,b)=>SLOT[a].s<SLOT[b].e&&SLOT[b].s<SLOT[a].e;
+const keysOf=t=>ROWS[t.g].filter(k=>!k.startsWith("L:"));
+const turmasAt=k=>TUR.filter(t=>keysOf(t).includes(k));
+
+let db=null,user=null,myId=null,admin=false,canWrite=true;
+let profs={},regentes={},editing=null,draft=null,dirty=false,saveTimer=null,saving=false,loaded=false,filter="Todas";
+
+/* ---------- navegação ---------- */
+function route(){
+  let v=["preencher","grade","resumo"].includes(location.hash.slice(1))?location.hash.slice(1):"preencher";
+  if(!admin)v="preencher";
+  for(const s of ["preencher","grade","resumo"]) $("#v-"+s).hidden=s!==v;
+  document.querySelectorAll("nav a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+}
+addEventListener("hashchange",route);route();
+function banner(t,err){$("#banner").innerHTML=t?`<div class="banner${err?" err":""}">${esc(t)}</div>`:""}
+
+/* ---------- dados ---------- */
+function compsOf(d){return Array.isArray(d.comps)&&d.comps.length?d.comps:(d.comp?[d.comp]:[])}
+function aulas(src){
+  const out=[];
+  for(const [pid,d] of Object.entries(src)){
+    for(const [key,val] of Object.entries(d.slots||{})){
+      if(!val||val===NA)continue;
+      const [day,slot]=key.split("-");const [turma,c]=String(val).split("|");
+      out.push({pid,prof:d.nome||"Sem nome",comp:c||compsOf(d)[0]||"",day,slot,turma});
+    }
+  }
+  return out;
+}
+function merged(){const m={...profs};if(editing&&draft)m[editing]=draft;return m}
+
+/* ---------- MEU HORÁRIO ---------- */
+function myComps(){return draft?compsOf(draft):[]}
+function optsFor(k){
+  const cs=myComps(),out=[];
+  for(const t of turmasAt(k)){
+    if(!cs.length){out.push([t.n,t.n]);continue}
+    const ok=cs.filter(c=>(t.p[c]||0)>0);
+    const use=ok.length?ok:(cs.length===1?cs:[]);
+    for(const c of use)out.push([`${t.n}|${c}`,cs.length>1?`${SH(t.n)} · ${AS[c]||c}`:t.n]);
+  }
+  return out;
+}
+function buildMyGrid(){
+  let h="";
+  for(const [t,label] of [["M","Manhã"],["T","Tarde"]]){
+    h+=`<div class="turno"><span></span><h3>${label}</h3></div><div class="scroll"><table class="g"><thead><tr><th></th>${DAYS.map(d=>`<th>${d[1]}</th>`).join("")}</tr></thead><tbody>`;
+    for(const k of MY[t]){
+      const s=SLOT[k],opts=optsFor(k);
+      h+=`<tr><th class="h">${s.h}${s.n?`<small>${s.n}</small>`:""}</th>`;
+      for(const [dk] of DAYS){
+        const id=`${dk}-${k}`;
+        h+=`<td><div class="cell" id="c-${id}"><select data-k="${id}" aria-label="${s.h} ${DN[dk]}"><option value="">—</option>${opts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("")}<option>${NA}</option></select><div class="gm"></div><em></em></div></td>`;
+      }
+      h+="</tr>";
+    }
+    h+="</tbody></table></div>";
+  }
+  h+=`<p class="note" style="margin-top:12px">Intervalos: Ed. Infantil manhã 08h50–09h10 · Fund. I e II 09h40–10h · Médio 10h30–10h50 · tarde 15h10–15h30.</p>`;
+  $("#myGrid").innerHTML=h;
+}
+function setSel(sel,v){
+  if(v&&![...sel.options].some(o=>o.value===v)){ // valor antigo ou de outro componente: mostra mesmo assim
+    const [t,c]=v.split("|");const o=document.createElement("option");o.value=v;o.textContent=c?`${SH(t)} · ${AS[c]||c}`:t;sel.insertBefore(o,sel.lastElementChild);
+  }
+  sel.value=v||"";
+}
+function fillForm(){
+  const d=draft||{};
+  $("#quem").value=d.chapa||(d.nome?"__outro":"");$("#nome").value=d.nome||"";showQuem();
+  $("#obs").value=d.obs||"";
+  renderComps();buildMyGrid();
+  document.querySelectorAll("#myGrid select").forEach(s=>setSel(s,(d.slots||{})[s.dataset.k]));
+  paintMine();
+}
+function renderComps(){
+  const cs=myComps();
+  $("#comps").innerHTML=COMP.map(c=>`<button type="button" class="chip" aria-pressed="${cs.includes(c)}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+$("#comps").addEventListener("click",e=>{
+  const b=e.target.closest("[data-c]");if(!b||!draft)return;
+  const c=b.dataset.c,cs=myComps().slice(),i=cs.indexOf(c);
+  if(i<0)cs.push(c);else cs.splice(i,1);
+  draft.comps=cs;draft.comp=cs[0]||"";
+  renderComps();buildMyGrid();
+  document.querySelectorAll("#myGrid select").forEach(s=>setSel(s,(draft.slots||{})[s.dataset.k]));
+  touch();
+});
+function myFix(){return draft&&draft.chapa?FIX.filter(f=>f.c===draft.chapa):[]}
+function paintMine(){
+  const all=aulas(merged());
+  const sl=(draft&&draft.slots)||{};
+  document.querySelectorAll("#myGrid select").forEach(sel=>{
+    const v=sel.value,k=sel.dataset.k,[day,slot]=k.split("-");
+    sel.classList.toggle("on",!!v&&v!==NA);sel.classList.toggle("na",v===NA);
+    const cell=sel.parentElement;const msg=[];
+    if(v&&v!==NA){
+      const turma=v.split("|")[0];
+      const other=all.filter(a=>a.pid!==editing&&a.day===day&&a.slot===slot&&a.turma===turma);
+      if(other.length)msg.push("Conflito: "+other.map(o=>`${AB[o.comp]||o.comp} (${o.prof})`).join(", "));
+      for(const [k2,v2] of Object.entries(sl)){
+        const [d2,s2]=k2.split("-");
+        if(k2!==k&&d2===day&&v2&&v2!==NA&&ov(slot,s2)){msg.push(`Choca com ${SLOT[s2].h} (${v2.split("|")[0]})`);break}
+      }
+    }
+    cell.classList.toggle("cf",msg.length>0);cell.querySelector("em").textContent=msg.join(" · ");
+    // aula geminada
+    let gh="";
+    if(v&&v!==NA){
+      const t=TB[v.split("|")[0]];
+      if(t){
+        const rows=ROWS[t.g],i=rows.indexOf(slot),nx=rows[i+1],pv=rows[i-1];
+        const same=x=>x&&!x.startsWith("L:")&&sl[`${day}-${x}`]===v;
+        if(same(nx)||same(pv))gh+=`<b>Aula geminada</b>`;
+        if(nx&&!nx.startsWith("L:")&&!sl[`${day}-${nx}`])gh+=`<button type="button" data-gem="${esc(k)}" data-to="${esc(`${day}-${nx}`)}">+ Geminar com ${esc(SLOT[nx].h.split(" – ")[0])}</button>`;
+      }
+    }
+    cell.querySelector(".gm").innerHTML=gh;
+  });
+  // grade atual (Fund. II / Médio)
+  const fx=myFix();
+  $("#impBox").hidden=!fx.length;
+  if(fx.length){
+    $("#impTxt").textContent=`Você tem ${fx.length} aula${fx.length>1?"s":""} na grade atual do 6º ano ao Médio. Traga para 2027 e ajuste o que mudar na matriz.`;
+  }
+  // progresso por componente
+  const cs=myComps();
+  if(!cs.length){$("#myProg").innerHTML=`<li>Marque os componentes que você leciona.</li>`;return}
+  let h="";
+  for(const c of cs){
+    const mine=all.filter(a=>a.comp===c);
+    const ts=TUR.filter(t=>(t.p[c]||0)>0||mine.some(a=>a.turma===t.n));
+    if(cs.length>1)h+=`<li class="hd">${esc(c)}</li>`;
+    h+=ts.map(t=>{const n=mine.filter(a=>a.turma===t.n).length,p=t.p[c]||0;
+      return `<li><span>${esc(t.n)}</span><span class="pill ${n===p?"ok":n<p?"warn":"bad"}">${n}/${p}</span></li>`}).join("")||`<li>Nenhuma turma prevista.</li>`;
+  }
+  $("#myProg").innerHTML=h;
+}
+$("#impBtn").addEventListener("click",()=>{
+  if(!draft)return;
+  const fx=myFix();draft.slots=draft.slots||{};
+  const cs=myComps().slice();let n=0;
+  for(const f of fx){const k=`${f.d}-${f.k}`;if(!draft.slots[k]){draft.slots[k]=`${f.t}|${f.m}`;n++}if(!cs.includes(f.m))cs.push(f.m)}
+  draft.comps=cs;draft.comp=cs[0]||"";
+  fillForm();touch();
+  $("#impTxt").textContent=n?`${n} aula${n>1?"s":""} trazida${n>1?"s":""}. Confira e ajuste conforme a matriz 2027.`:"Essas aulas já estavam na sua grade.";
+});
+
+function setState(t,c){const e=$("#saveState");e.textContent=t;e.className="pill"+(c?" "+c:"")}
+function touch(){
+  if(!draft)return;
+  dirty=true;setState("Salvando…","warn");paintMine();renderAll();
+  clearTimeout(saveTimer);saveTimer=setTimeout(save,700);
+}
+async function save(){
+  if(!db||!editing||!draft)return;
+  if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(save,500);return}
+  saving=true;
+  const cs=myComps();
+  const body={nome:draft.nome||"",chapa:draft.chapa||"",funcao:draft.funcao||"",comp:cs[0]||"",comps:cs,obs:draft.obs||"",slots:{...(draft.slots||{})},atualizado:Date.now()};
+  if(draft.manual)body.manual=true;
+  try{await db.doc("professores/"+editing).set(body);dirty=false;setState("Salvo ✓","ok")}
+  catch(e){
+    if(e&&e.code==="unavailable"){setTimeout(save,1500+Math.random()*1000)}
+    else if(e&&e.code==="invalid_argument"){canWrite=false;setState("Sem permissão para salvar","bad");banner("Você não tem permissão para salvar este horário. Fale com a coordenação.",true)}
+    else if(e&&e.code==="quota_exceeded"){setState("Não salvo","bad");banner("O espaço de dados da página está cheio. Avise a coordenação.",true)}
+    else setState("Não salvo – tente de novo","bad");
+  }
+  saving=false;
+}
+$("#nome").addEventListener("input",e=>{if(!draft)return;draft.nome=e.target.value;touch()});
+$("#obs").addEventListener("input",e=>{if(!draft)return;draft.obs=e.target.value;touch()});
+$("#myGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-gem]");if(!b||!draft)return;
+  const v=(draft.slots||{})[b.dataset.gem];if(!v)return;
+  draft.slots[b.dataset.to]=v;
+  const sel=document.querySelector(`#myGrid select[data-k="${CSS.escape(b.dataset.to)}"]`);if(sel)setSel(sel,v);
+  touch();
+});
+$("#myGrid").addEventListener("change",e=>{
+  const s=e.target.closest("select");if(!s||!draft)return;
+  draft.slots=draft.slots||{};
+  if(s.value)draft.slots[s.dataset.k]=s.value;else delete draft.slots[s.dataset.k];
+  touch();
+});
+$("#quem").innerHTML=`<option value="">Selecione seu nome…</option><optgroup label="Professores da unidade">${PROFS.map(p=>`<option value="${esc(p.c)}">${esc(p.n)}</option>`).join("")}</optgroup><option value="__outro">Não estou na lista</option>`;
+function whoRA(){const d=profs[myId];const w=$("#who span");if(w&&d&&d.chapa)w.textContent=`${identMail||"conta da organização"} · RA ${d.chapa}`}
+function showQuem(){whoRA();
+  const claimed=new Set(Object.entries(profs).filter(([id,d])=>id!==editing&&d.chapa).map(([,d])=>d.chapa));
+  for(const o of $("#quem").options){const p=PROFS.find(x=>x.c===o.value);if(!p)continue;const c=claimed.has(p.c);o.disabled=c&&!admin;o.textContent=p.n+(c?" (já cadastrado)":"")}
+  const saved=profs[editing]&&(profs[editing].chapa||profs[editing].nome);
+  const lock=!admin&&!!saved;
+  $("#quem").disabled=lock;$("#nome").disabled=lock;
+  $("#quemLock").hidden=!lock;
+  const v=$("#quem").value,p=PROFS.find(x=>x.c===v);
+  $("#nomeWrap").hidden=v!=="__outro";
+  $("#quemInfo").hidden=!p;if(p)$("#quemInfo").textContent=`Matrícula ${p.c} · ${p.f}`;
+}
+$("#quem").addEventListener("change",e=>{
+  if(!draft)return;const v=e.target.value,p=PROFS.find(x=>x.c===v);
+  if(p){draft.chapa=p.c;draft.nome=p.n;draft.funcao=p.f;
+    if(!myComps().length){const cs=[];if(p.k)cs.push(p.k);for(const f of FIX)if(f.c===p.c&&!cs.includes(f.m))cs.push(f.m);draft.comps=cs;draft.comp=cs[0]||""}}
+  else{delete draft.chapa;delete draft.funcao;draft.nome=v==="__outro"?$("#nome").value:""}
+  fillForm();touch();
+});
+
+let identMail="";
+function needIdent(){return !admin&&loaded&&editing===myId&&!(profs[myId]&&(profs[myId].chapa||profs[myId].nome))}
+function showIdent(){
+  const n=needIdent();$("#ident").hidden=!n;$("#work").hidden=n;
+  if(n&&!$("#iNome").options.length){
+    const claimed=new Set(Object.values(profs).filter(d=>d.chapa).map(d=>d.chapa));
+    $("#iNome").innerHTML=`<option value="">Selecione…</option>`+PROFS.map(p=>`<option value="${esc(p.c)}"${claimed.has(p.c)?" disabled":""}>${esc(p.n)}${claimed.has(p.c)?" (já cadastrado)":""}</option>`).join("");
+    $("#iMail").value=identMail||"conta da organização";
+  }
+}
+$("#identForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const c=$("#iNome").value,ra=$("#iRa").value.replace(/\D/g,"");
+  const p=PROFS.find(x=>x.c===c);
+  if(!p){$("#iErr").textContent="Selecione seu nome na lista.";return}
+  if(!ra||ra.padStart(6,"0")!==p.c.padStart(6,"0")){$("#iErr").textContent="O RA não confere com o nome selecionado. Confira ou fale com a coordenação.";return}
+  if(Object.entries(profs).some(([id,d])=>id!==myId&&d.chapa===p.c)){$("#iErr").textContent="Este nome já está vinculado a outra conta. Fale com a coordenação.";return}
+  $("#iErr").textContent="";
+  draft=draft||{slots:{}};
+  draft.chapa=p.c;draft.nome=p.n;draft.funcao=p.f;
+  if(!myComps().length){const cs=[];if(p.k)cs.push(p.k);for(const f of FIX)if(f.c===p.c&&!cs.includes(f.m))cs.push(f.m);draft.comps=cs;draft.comp=cs[0]||""}
+  profs={...profs,[myId]:{...draft}};
+  fillForm();touch();showIdent();
+  const w=$("#who span");if(w)w.textContent=`${identMail} · RA ${p.c}`;
+});
+function setEditing(id){
+  if(dirty){clearTimeout(saveTimer);save()}
+  editing=id;dirty=false;
+  const d=profs[id];
+  draft=d?{...d,comps:compsOf(d).slice(),slots:{...(d.slots||{})}}:{nome:"",comps:[],obs:"",slots:{},...(id&&id.startsWith("manual-")?{manual:true}:{})};
+  setState(d?"Salvo ✓":"Ainda sem alterações",d?"ok":"");
+  fillForm();
+}
+function buildEditing(){
+  if(!admin){$("#editingRow").hidden=true;return}
+  $("#editingRow").hidden=false;
+  const opts=[];
+  if(myId)opts.push([myId,"Meu próprio horário"]);
+  for(const [id,d] of Object.entries(profs)) if(id!==myId) opts.push([id,`${d.nome||"Sem nome"} – ${compsOf(d).join(", ")||"sem componente"}`]);
+  if(editing&&!opts.some(o=>o[0]===editing))opts.push([editing,"Novo professor (sem conta)"]);
+  opts.push(["__new","+ Preencher por um professor sem conta"]);
+  const sel=$("#editing");
+  if(document.activeElement===sel)return;
+  sel.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("");
+  sel.value=editing||"";
+}
+$("#editing").addEventListener("change",e=>{
+  let v=e.target.value;
+  if(v==="__new")v="manual-"+Math.random().toString(36).slice(2,10);
+  setEditing(v);buildEditing();
+});
+
+/* ---------- GRADE DAS TURMAS ---------- */
+const SEGS=["Educação Infantil","Fundamental I","Fundamental II","Ensino Médio"];
+const fil=["Todas","Manhã","Tarde",...SEGS,...TUR.map(t=>t.n)];
+$("#filters").innerHTML=fil.map((f,i)=>`${i===3+SEGS.length?'<i class="br"></i>':""}<button class="chip" type="button" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;renderGrade()});
+function gemAt(t,k,dk,a,all){
+  const rows=ROWS[t.g],i=rows.indexOf(k);
+  return [rows[i-1],rows[i+1]].some(x=>x&&!x.startsWith("L:")&&all.some(b=>b.turma===t.n&&b.day===dk&&b.slot===x&&b.pid===a.pid&&b.comp===a.comp));
+}
+function teacherClash(a,all){ // mesmo professor em horários que se sobrepõem
+  return all.find(b=>b.pid===a.pid&&b.day===a.day&&b.slot!==a.slot&&ov(a.slot,b.slot));
+}
+function renderGrade(){
+  document.querySelectorAll("#filters .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));
+  const all=aulas(merged());
+  const list=TUR.filter(t=>filter==="Todas"||(filter==="Manhã"&&t.t==="M")||(filter==="Tarde"&&t.t==="T")||filter===t.seg||filter===t.n);
+  const focused=document.activeElement&&document.activeElement.dataset.reg;
+  $("#cards").innerHTML=list.map(t=>{
+    const f2=t.g==="F2"||t.g==="EM";
+    let h=`<article class="tcard"><div class="thead"><div><h3>${esc(t.n)}</h3><p class="note">${t.t==="M"?"Manhã":"Tarde"} · ${esc(t.seg)}</p></div>
+      ${f2?"":`<label class="reg">Professora regente ${admin?`<input data-reg="${esc(t.n)}" value="${esc(regentes[t.n]||"")}" placeholder="a definir">`:`<span>${esc(regentes[t.n]||"a definir")}</span>`}</label>`}</div>
+      <div class="scroll"><table class="t"><thead><tr><th></th>${DAYS.map(d=>`<th>${d[1]}</th>`).join("")}</tr></thead><tbody>`;
+    for(const k of ROWS[t.g]){
+      if(k.startsWith("L:")){h+=`<tr><th class="h"></th><td class="l" colspan="5">${k.slice(2)}</td></tr>`;continue}
+      h+=`<tr><th class="h">${SLOT[k].h}</th>`;
+      for(const [dk] of DAYS){
+        const hit=all.filter(a=>a.turma===t.n&&a.day===dk&&a.slot===k);
+        if(!hit.length)h+=`<td${f2?' class="e"':""}>${f2?"vago":""}</td>`;
+        else if(hit.length>1)h+=`<td class="x">${hit.map(a=>esc(AB[a.comp]||a.comp||"?")).join(" + ")}<small>conflito</small></td>`;
+        else{const a=hit[0],cl=teacherClash(a,all);
+          h+=cl?`<td class="x">${esc(AB[a.comp]||a.comp)}<small>${esc(a.prof)} também está no ${esc(cl.turma)}</small></td>`
+               :`<td class="s">${esc(AB[a.comp]||a.comp||"?")}<small>${esc(a.prof)}${gemAt(t,k,dk,a,all)?" · geminada":""}</small></td>`}
+      }
+      h+="</tr>";
+    }
+    return h+"</tbody></table></div></article>";
+  }).join("");
+  if(focused){const el=document.querySelector(`[data-reg="${CSS.escape(focused)}"]`);if(el){el.focus();const l=el.value.length;el.setSelectionRange(l,l)}}
+}
+let regTimer=null;
+$("#cards").addEventListener("input",e=>{
+  const i=e.target.closest("[data-reg]");if(!i||!db)return;
+  regentes={...regentes,[i.dataset.reg]:i.value};
+  clearTimeout(regTimer);regTimer=setTimeout(()=>db.doc("regentes/lista").set({...regentes}).catch(()=>banner("Não foi possível salvar o nome da regente.",true)),800);
+});
+$("#copyBtn").addEventListener("click",async()=>{
+  const all=aulas(merged());const lines=[];
+  for(const t of TUR){
+    lines.push(`Turma: ${t.n}\t${t.seg}${t.g==="F2"||t.g==="EM"?"":`\tProfessora regente: ${regentes[t.n]||""}`}`);
+    lines.push(["Horário",...DAYS.map(d=>d[1])].join("\t"));
+    for(const k of ROWS[t.g]){
+      if(k.startsWith("L:")){lines.push(k.slice(2));continue}
+      lines.push([SLOT[k].h,...DAYS.map(([dk])=>all.filter(a=>a.turma===t.n&&a.day===dk&&a.slot===k).map(a=>`${a.comp} (${a.prof})`).join(" + "))].join("\t"));
+    }
+    lines.push("");
+  }
+  try{await navigator.clipboard.writeText(lines.join("\n"));$("#copyBtn").textContent="Copiado ✓ – cole no Excel"}catch{$("#copyBtn").textContent="Não foi possível copiar"}
+  setTimeout(()=>$("#copyBtn").textContent="Copiar todas as grades (para colar no Excel)",3000);
+});
+
+/* ---------- RESUMO ---------- */
+let armed=null;
+function renderResumo(){
+  const all=aulas(merged());
+  $("#resList").innerHTML=SEGS.map(sg=>`<h3 class="sg">${esc(sg)}</h3>`+TUR.filter(t=>t.seg===sg).map(t=>{
+    const cs=COMP.filter(c=>(t.p[c]||0)>0||all.some(a=>a.turma===t.n&&a.comp===c));
+    let tot=0,ptot=0;
+    const chips=cs.map(c=>{const n=all.filter(a=>a.turma===t.n&&a.comp===c).length,p=t.p[c]||0;tot+=n;ptot+=p;
+      return `<span class="rc ${n===p?"ok":n<p?"w":"b"}">${esc(AB[c]||c)} <b>${n}/${p}</b></span>`}).join("");
+    return `<div class="rrow"><div class="rt"><b>${esc(t.n)}</b><span>${tot}/${ptot} aulas</span></div><div class="rcs">${chips}</div></div>`;
+  }).join("")).join("");
+  const ps=Object.entries(merged()).sort((a,b)=>(a[1].nome||"").localeCompare(b[1].nome||""));
+  $("#profs").innerHTML=ps.length?ps.map(([id,d])=>{
+    const n=Object.values(d.slots||{}).filter(v=>v&&v!==NA).length,na=Object.values(d.slots||{}).filter(v=>v===NA).length;
+    const when=d.atualizado?new Date(d.atualizado).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+    return `<div class="prof"><b>${esc(d.nome||"Sem nome")}</b>${d.chapa?`<span>Matrícula ${esc(d.chapa)}${d.funcao?" · "+esc(d.funcao):""}</span>`:""}<span>${esc(compsOf(d).join(", ")||"Sem componente")} · ${n} aulas · ${na} horários indisponíveis</span>${d.obs?`<span>Obs.: ${esc(d.obs)}</span>`:""}<span>${when?"Atualizado em "+esc(when):""}</span>
+      ${admin?`<div class="acts"><button class="btn ghost" type="button" data-ed="${esc(id)}">Abrir horário</button><button class="btn red" type="button" data-del="${esc(id)}">${armed===id?"Confirmar remoção":"Remover"}</button></div>`:""}</div>`;
+  }).join(""):`<p class="note">Nenhum professor preencheu ainda.</p>`;
+}
+$("#profs").addEventListener("click",async e=>{
+  const ed=e.target.closest("[data-ed]");
+  if(ed){setEditing(ed.dataset.ed);buildEditing();location.hash="preencher";return}
+  const del=e.target.closest("[data-del]");if(!del||!db)return;
+  const id=del.dataset.del;
+  if(armed!==id){armed=id;renderResumo();return}
+  armed=null;
+  try{await db.doc("professores/"+id).delete();if(editing===id)setEditing(myId)}catch{banner("Não foi possível remover.",true)}
+});
+const CHG=[
+ ["Maternal 1 e 2",[["up","+1","Socioemocional (passa a ter 1 aula)"]]],
+ ["Maternal 3",[["up","+1","Socioemocional (passa a ter 1 aula)"],["dn","−3","Jogos e Brincadeiras sai da parte diversificada (volta para os campos de experiência)"]]],
+ ["1º e 2º Período",[["eq","=","Inglês 5 · Ed. Física 1 · Música 1 · Arte 1 · Ens. Religioso 1 · Socioemocional 1"]]],
+ ["1º ao 5º ano",[["eq","=","Especialistas iguais a 2026: Inglês 5 · Ed. Física 2 · Arte 1 · Ens. Religioso 1 · Robótica 1 · Socioemocional 1 · Música 1 só no 1º ano"]]],
+ ["6º e 7º ano",[["eq","=","A grade atual já bate com a matriz 2027 (28 aulas)"]]],
+ ["8º ano",[["up","+1","Português (4 → 5)"],["dn","−1","Matemática + Ed. Financeira (5 + 1 → 4,5 + 0,5): uma aula alterna Matemática e Ed. Financeira a cada semana"]]],
+ ["9º ano",[["eq","±","Total igual (29). Matemática fica 3,5 + Ed. Financeira 0,5: uma das 4 aulas de Matemática alterna com Ed. Financeira"]]],
+ ["1ª série EM",[["dn","−1","Ed. Financeira sai (total cai de 36 para 35)"]]],
+ ["2ª série EM",[["up","+1","Física regular (2 → 3, além do laboratório)"],["dn","−1","Itinerário formativo (2 → 1 eletiva)"]]],
+ ["3ª série EM",[["eq","=","A grade atual já bate com a matriz 2027 (36 aulas)"]]],
+ ["Matemática do Ensino Médio",[["eq","→","As 15 aulas do Silas Simião (5 na 1ª, 5 na 2ª e 5 na 3ª série, com Matemática Fundamental) passam para o prof. Maycon Pires Guimaraes"]]]];
+$("#chg").innerHTML=CHG.map(([t,l])=>`<div><b>${esc(t)}</b>${l.map(([c,n,x])=>`<p><span class="${c}">${esc(n)}</span>${esc(x)}</p>`).join("")}</div>`).join("");
+
+$("#team").innerHTML=EQUIPE.map(e=>`<div><b>${esc(e.n)}</b><span>${esc(e.r)}</span></div>`).join("");
+function renderAll(){renderGrade();renderResumo()}
+draft=null;fillForm();renderAll();
+
+/* ---------- conexão ---------- */
+(async()=>{
+  const lt=setTimeout(()=>banner("Ainda conectando aos dados… se não aparecer nada, recarregue mais tarde."),10000);
+  try{[db,user]=await Promise.all([claude.use("db"),claude.use("user")])}catch{}
+  if(!db){clearTimeout(lt);const mm=user&&await user.me();$("#gate").innerHTML=mm&&mm.email?`<h2>Acesso restrito</h2><p class="note">Esta plataforma é exclusiva para contas <b>@redebatista.edu.br</b>. Você entrou como ${esc(mm.email)}.</p><a class="btn" href="/.auth/logout?post_logout_redirect_uri=/">Sair e entrar com outra conta</a>`:`<h2>Entre com sua conta</h2><p class="note">Entre com seu e-mail @redebatista.edu.br e senha da Microsoft.</p><a class="btn" href="/.auth/login/aad?post_login_redirect_uri=/">Entrar com Microsoft</a>`;return}
+  let me=null,guest=false;
+  if(user){
+    try{me=await user.me();myId=me.id;admin=!!me.canEdit}catch{}
+    try{const w=await user.can("data.write");if(w===false)canWrite=false}catch{}
+    try{if(myId){const ps=await user.profiles([myId]);guest=!!(ps[myId]&&ps[myId].guest)}}catch{}
+  }
+  const mail=(me&&me.email)||"";identMail=mail;
+  const okDomain=/@redebatista\.edu\.br$/i.test(mail);
+  const allowed=admin||okDomain||(!mail&&myId&&!guest);
+  if(!allowed){clearTimeout(lt);$("#gate").innerHTML=`<h2>Acesso restrito</h2><p class="note">Esta plataforma é exclusiva para contas <b>@redebatista.edu.br</b>. Entre com seu e-mail institucional.</p>`;return}
+  const norm=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const myName=(me&&me.name)||"";
+  const hit=EQUIPE.find(e=>{const parts=norm(e.n).split(" ");return parts.every(w=>norm(myName).includes(w))});
+  const role=hit?hit.r:(admin?"Coordenação":"Professor(a)");
+  const shown=myName||(hit&&hit.n)||mail||"Você";
+  $("#who").hidden=false;
+  $("#who").innerHTML=`<div><b>${esc(shown)}<em>${esc(role)}</em></b><span>${esc(mail||"conta da organização")}</span></div><a class="out" href="/.auth/logout?post_logout_redirect_uri=/">Sair</a>`;
+  if(hit&&!admin)banner(`${hit.n}, seu e-mail ainda não está na lista da coordenação. Peça para incluí-lo na configuração COORD_EMAILS.`,false);
+  const enter=()=>{document.body.classList.remove("locked");document.body.classList.toggle("prof",!admin);route();try{localStorage.setItem("grade2027_entrou","1")}catch{}};
+  let seen=false;try{seen=localStorage.getItem("grade2027_entrou")==="1"}catch{}
+  if(seen)enter();
+  else{
+    $("#gate").innerHTML=`${me&&me.avatarUrl?`<img class="av" alt="" src="${esc(me.avatarUrl)}">`:""}<h2>Olá, ${esc(shown.split(" ")[0])}!</h2>
+      <p class="note">Você entrou como <b>${esc(mail||"membro da organização")}</b></p><span class="role">${esc(role)}</span>
+      <p class="note">${admin?"Você tem acesso a todas as grades: pode ver, ajustar e montar o horário de qualquer professor.":"No primeiro acesso, escolha seu nome na lista. Depois disso, você monta somente o seu horário."}</p>
+      <button class="btn" type="button" id="enterBtn">Entrar na grade</button>`;
+    $("#enterBtn").addEventListener("click",enter);
+  }
+  if(!myId&&!admin)banner("Não foi possível identificar você. Saia e entre de novo com sua conta Microsoft.",true);
+  else if(!canWrite&&!admin)banner("Você só pode visualizar. Fale com a coordenação.",true);
+  db.collection("professores").onSnapshot(snap=>{
+    clearTimeout(lt);if(!snap.metadata.fromCache)banner("");
+    const next={};snap.docs.forEach(d=>{next[d.id]=d.data()});
+    profs=next;
+    if(!loaded&&!snap.metadata.fromCache){loaded=true;setEditing(myId||(admin?"manual-"+Math.random().toString(36).slice(2,10):null))}
+    else if(editing&&!dirty&&!saving&&profs[editing]&&document.activeElement?.closest?.("#v-preencher")==null){
+      const d=profs[editing];draft={...d,comps:compsOf(d).slice(),slots:{...(d.slots||{})}};fillForm();
+    }
+    buildEditing();showQuem();showIdent();paintMine();renderAll();
+  },e=>{clearTimeout(lt);banner("Não foi possível carregar os dados ("+(e&&e.code||"erro")+").",true)});
+  db.doc("regentes/lista").onSnapshot(s=>{
+    if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.reg)return;
+    regentes=s.exists?{...s.data()}:{};renderGrade();
+  },()=>{});
+})();
+}
+
+</script>
+</body>
+</html>
