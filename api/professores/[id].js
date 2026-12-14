@@ -22,6 +22,7 @@ module.exports = async (req, res) => {
     if (outro === id) continue;
     try { if (JSON.parse(v).chapa === body.chapa) return res.status(409).json({ erro: "Este RA já está vinculado a outra conta." }); } catch {}
   }
+  if (!u.coord && u.chapa) { body.chapa = u.chapa; body.nome = u.nome; body.funcao = u.funcao || body.funcao || ""; }
   body.email = id === u.id ? u.email : (atual && atual.email) || body.email || "";
   await r.hset(K_PROF, { [id]: JSON.stringify(body) });
   res.json({ ok: true });

@@ -1,6 +1,6 @@
 # Grade de Horário 2027 – Colégio Batista Brasil (Vila Mariana)
 
-Plataforma onde cada professor entra com o **e-mail @redebatista.edu.br e a senha Microsoft**, se identifica (nome + RA) no primeiro acesso e monta **só o seu horário**. A coordenação e a direção veem e ajustam **todas as grades**.
+Plataforma onde cada professor **cria o próprio acesso** com o e-mail **@redebatista.edu.br**, nome, **RA** e uma **senha**, e depois monta **só o seu horário**. A coordenação e a direção veem e ajustam **todas as grades**. Não depende do TI nem do login Microsoft.
 
 > ⚠️ Mantenha este repositório **privado**: a lista de professores (nome, matrícula e função) está dentro do código.
 
@@ -9,60 +9,41 @@ Plataforma onde cada professor entra com o **e-mail @redebatista.edu.br e a senh
 | Pasta | O que é |
 |---|---|
 | `public/index.html` | A plataforma (versão Vercel) |
-| `api/` | Funções da Vercel: login Microsoft, salvar horários, permissões |
-| `azure/` | A mesma plataforma preparada para o Azure Static Web Apps (alternativa) |
+| `api/` | Funções da Vercel: cadastro, login, senhas, horários e permissões |
+| `api/_profs.json` | Lista de professores (RA → nome e função) usada para validar o cadastro |
+| `azure/` | Versão alternativa para Azure Static Web Apps com login Microsoft |
 | `versao-claude/` | A versão que roda como artefato do Claude |
 
 ---
 
 ## Publicar na Vercel
 
-São 3 partes: **(A)** registrar o app na Microsoft da escola (TI), **(B)** criar o projeto na Vercel com o banco de dados, **(C)** configurar as variáveis.
-
-### A. Registrar o login Microsoft (feito por quem administra o Microsoft 365 da rede)
-
-1. Entre em **portal.azure.com** → **Microsoft Entra ID** → **Registros de aplicativo** → **Novo registro**.
-2. Nome: `Grade de Horário 2027`.
-3. Tipos de conta: **Contas somente neste diretório organizacional**.
-4. URI de redirecionamento: tipo **Web**, endereço `https://NOME-DO-PROJETO.vercel.app/api/callback` (use o endereço que a Vercel der na parte B; dá para ajustar depois em **Autenticação**).
-5. Registrar. Na tela **Visão geral**, copie:
-   - **ID do aplicativo (cliente)** → vai em `MS_CLIENT_ID`
-   - **ID do diretório (locatário)** → vai em `MS_TENANT_ID`
-6. **Certificados e segredos** → **Novo segredo do cliente** → copie o **Valor** na hora (ele some depois) → vai em `MS_CLIENT_SECRET`.
-
-### B. Criar o projeto na Vercel
-
-1. Entre em **vercel.com** com a conta do GitHub **WuysmySilva**.
-2. **Add New… → Project** → importe `grade-horario-2027`.
-3. Framework Preset: **Other**. Não mexa em Build/Output. Clique em **Deploy**.
-4. Anote o endereço do site (ex.: `grade-horario-2027.vercel.app`) e confira se é o mesmo usado no passo A.4.
-5. No projeto: **Storage → Create Database → Upstash for Redis** (plano gratuito) → **Connect** ao projeto. Isso cria sozinho as variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN`.
-
-### C. Variáveis de ambiente (Project → Settings → Environment Variables)
+1. Entre em **vercel.com** com o GitHub **WuysmySilva** → **Add New… → Project** → importe `grade-horario-2027` → Framework **Other** → **Deploy**.
+2. No projeto: **Storage → Create Database → Upstash for Redis** (plano gratuito) → **Connect**. Isso cria sozinho `KV_REST_API_URL` e `KV_REST_API_TOKEN`.
+3. **Settings → Environment Variables**:
 
 | Nome | Valor |
 |---|---|
-| `MS_CLIENT_ID` | do passo A.5 |
-| `MS_TENANT_ID` | do passo A.5 |
-| `MS_CLIENT_SECRET` | do passo A.6 |
-| `SESSION_SECRET` | uma frase longa e aleatória (mín. 32 caracteres) – só para assinar o login |
+| `SESSION_SECRET` | uma frase longa e aleatória (mín. 32 caracteres), só para assinar o login |
 | `COORD_EMAILS` | e-mails da Andrea, Anne, Breno e Ana Flávia, separados por vírgula |
 | `DOMINIO` | `redebatista.edu.br` |
-| `APP_URL` | `https://grade-horario-2027.vercel.app` (o endereço do site) |
 
-Depois: **Deployments → … → Redeploy** para valer as variáveis.
+4. **Deployments → ⋯ → Redeploy**.
 
-### Testar
-Abra o site → **Entrar com Microsoft** → e-mail e senha da escola. Mande o link para os professores.
+## Como funciona o acesso
 
----
+- **Primeiro acesso (professor):** e-mail @redebatista.edu.br + nome + RA + senha. Só cria se o RA bater com o nome, e cada RA e cada e-mail só têm um cadastro.
+- **Primeiro acesso (coordenação/direção):** escolher "Sou da coordenação ou direção". Só funciona para e-mails listados em `COORD_EMAILS`.
+- **Entrar:** e-mail + senha. Depois de 10 tentativas erradas, o e-mail fica bloqueado por 15 minutos.
+- **Esqueceu a senha:** a coordenação clica em **Zerar senha** no Resumo e passa a senha provisória; o professor troca em **Trocar senha**, no topo.
+- As senhas ficam guardadas com criptografia (scrypt); ninguém, nem a coordenação, consegue vê-las.
+- O professor só salva o **próprio** horário; só a coordenação edita os outros, remove horários e preenche as regentes.
 
-## Regras que a plataforma garante (no servidor)
+**Limite:** o site não confirma que a pessoa é dona do e-mail digitado (não envia e-mail de confirmação). Para criar a conta é preciso acertar nome + RA, e cada RA só abre uma conta. Se alguém se cadastrar no lugar de outro, a coordenação remove o cadastro.
 
-- Só entra quem fizer login Microsoft com e-mail **@redebatista.edu.br** do diretório da escola.
-- Primeiro acesso: nome + **RA**; depois o nome fica preso à conta. Um RA só pode estar em **uma** conta.
-- Professor só salva o **próprio** horário. Só a coordenação (`COORD_EMAILS`) edita os outros, remove horários e preenche as regentes.
-- Aula geminada pelo botão "+ Geminar".
+## Atualizar a lista de professores
+
+Edite `api/_profs.json` (RA → nome e função) e a lista `PROFS` dentro de `public/index.html`.
 
 ## Alternativa: Azure Static Web Apps
 

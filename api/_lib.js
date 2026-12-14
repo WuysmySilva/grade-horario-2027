@@ -7,6 +7,7 @@ const COORD = (process.env.COORD_EMAILS || "").toLowerCase().split(/[,;\s]+/).fi
 const SECRET = process.env.SESSION_SECRET || "";
 const K_PROF = "grade2027:professores";
 const K_REG = "grade2027:regentes";
+const K_USR = "grade2027:usuarios";
 
 let redis = null;
 function db() {
@@ -43,4 +44,22 @@ function exigeLogin(req, res) {
 function baseUrl(req) {
   return (process.env.APP_URL || `https://${req.headers["x-forwarded-host"] || req.headers.host}`).replace(/\/$/, "");
 }
-module.exports = { db, criaSessao, leSessao, exigeLogin, baseUrl, K_PROF, K_REG, DOMINIO };
+// Senhas: scrypt com sal aleatório (nunca guardamos a senha em si)
+function hashSenha(senha, sal = crypto.randomBytes(16).toString("hex")) {
+  return { sal, hash: crypto.scryptSync(String(senha), sal, 64).toString("hex") };
+}
+function confereSenha(senha, sal, hash) {
+  const h = crypto.scryptSync(String(senha), sal, 64);
+  const esperado = Buffer.from(hash, "hex");
+  return h.length === esperado.length && crypto.timingSafeEqual(h, esperado);
+}
+// Lê o corpo JSON da requisição
+function corpo(req) { return req.body && typeof req.body === "object" ? req.body : {}; }
+// Limite de tentativas por e-mail (10 a cada 15 minutos)
+async function tentativas(email) {
+  const k = "grade2027:falhas:" + email;
+  const n = await db().incr(k);
+  if (n === 1) await db().expire(k, 900);
+  return n;
+}
+module.exports = { db, criaSessao, leSessao, exigeLogin, baseUrl, hashSenha, confereSenha, corpo, tentativas, K_PROF, K_REG, K_USR, DOMINIO, COORD };
